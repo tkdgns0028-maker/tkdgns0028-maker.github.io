@@ -1,6 +1,7 @@
 // 홈페이지 내용은 이 파일과 publications.js만 고치면 됩니다.
 // 사진은 img 폴더에 넣고 파일 이름을 적습니다. 파일이 없으면 이름 머리글자가 나옵니다.
 const LAB = {
+  ga: 'G-R1Z66Y0K3F', // 구글 애널리틱스 측정 ID(G-로 시작). 비워 두면 방문 통계를 모으지 않습니다.
   tel: '+82-51-629-6527',
   email: 'park@pknu.ac.kr',
   address: 'Room 217, Chungmu Hall, Pukyong National University, 45 Yongso-ro, Nam-gu, Busan 48513, Republic of Korea',

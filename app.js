@@ -88,6 +88,14 @@
     $('#count').textContent = isKo ? `${l.length}편` : l.length === 1 ? '1 paper' : `${l.length} papers`;
     $('#list').innerHTML = l.length ? [...new Set(l.map(p => p.year))].map(y => `<section class="year"><h2>${y}</h2><ul class="pubs">${l.filter(p => p.year === y).map(pub).join('')}</ul></section>`).join('') : `<p>${tr('No papers match. Try a shorter search.')}</p>`;
   }
+  // 방문 통계(구글 애널리틱스). # 뒤의 화면 이름을 주소처럼 바꿔 화면별로 집계합니다.
+  if (LAB.ga) {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', LAB.ga, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + LAB.ga; document.head.append(s);
+  }
+  let seen = '';
+  const visit = v => { if (!LAB.ga || v === seen) return; seen = v; gtag('event', 'page_view', { page_title: v, page_location: location.origin + '/' + (isKo ? 'ko/' : 'en/') + v + location.search }); };
   function render(focus) {
     const raw = location.hash.slice(1), topicArea = RESEARCH.find(r => r.topics.some(x => x.scene === raw)), h = topicArea ? topicArea.id : raw === 'people' ? 'professor' : raw, sub = RESEARCH.some(r => r.id === h), view = sub ? 'research' : V[h] ? h : 'home';
     if (h === 'main') return;
@@ -95,7 +103,7 @@
     $('#nav').innerHTML = NAV.map(n => n === 'People' ? `<div class="drop"><button aria-expanded="false"${PEOPLE.some(p => p[0] === view) ? ' class="on"' : ''}>${tr('People')}</button><div>${PEOPLE.map(([id, t]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${tr(t)}</a>`).join('')}</div></div>` : `<a href="#${n.toLowerCase()}"${n.toLowerCase() === (view === 'patents' ? 'publications' : view) ? ' aria-current="page"' : ''}>${tr(n)}</a>`).join('');
     const l = $('#lang'); l.textContent = isKo ? 'English' : '한국어'; l.lang = isKo ? 'en' : 'ko'; l.href = `${location.pathname}${isKo ? '?lang=en' : '?lang=ko'}${location.hash}`;
     $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false);
-    $('#main').innerHTML = V[view]();
+    $('#main').innerHTML = V[view](); visit(sub ? 'research/' + h : view);
     document.querySelectorAll('main img').forEach(i => i.addEventListener('error', () => (i.closest('figure') || i).remove()));
     document.querySelectorAll('[data-scene]').forEach(c => stops.push(startScene(c, c.dataset.scene, c.nextElementSibling)));
     if (view === 'research') {
@@ -123,7 +131,7 @@
     }
     if (focus) { if (topicArea) $('#' + raw).scrollIntoView(); else if (sub) { const y = $('.jump').getBoundingClientRect().top; if (y < 84 || y > innerHeight * .6) $('.jump').scrollIntoView(); } else scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
   }
-  $('#foot').innerHTML = `<div><b>WEE Lab</b><br>${esc(tr('Water Environment & Energy research group'))}<br>${tr('Pukyong National University')}</div><div>${esc(isKo ? LAB.addressKo : LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>`;
+  $('#foot').innerHTML = `<div><b>WEE Lab</b><br>${esc(tr('Water Environment & Energy research group'))}<br>${tr('Pukyong National University')}</div><div>${esc(isKo ? LAB.addressKo : LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>${LAB.ga ? `<p class="ga">${tr('This site uses Google Analytics cookies to count visits.')}</p>` : ''}`;
   const logo = new Image(); logo.alt = 'WEE Lab, ' + tr('Water Environment & Energy research group'); logo.onerror = () => logo.replaceWith('WEE Lab'); logo.src = 'img/logo.png'; $('#logo').append(logo);
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('.drop')?.classList.remove('open'); $('.drop button')?.setAttribute('aria-expanded', false); } });
