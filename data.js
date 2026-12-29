@@ -179,3 +179,15 @@ const CONTACT = [
   { title: 'Work with us', text: 'We welcome joint research and technical discussions with universities, institutes and companies.',
     list: ['The problem or idea you have in mind', 'Your organization', 'Your expected schedule'], button: 'Email about collaboration', subject: '[WEE Lab] Research collaboration' },
 ];
+
+// 등록특허. 새 특허는 맨 위에 한 줄 추가하면 됩니다. 등록이 유지되는 특허만 적습니다.
+const PATENTS = [
+  { date: '2026.12.01', no: '10-3058230', by: '한국과학기술연구원', title: '인공지능 기반 해수전지 에너지 효율 예측 및 제어 장치와 그 방법' },
+  { date: '2025.08.27', no: '10-2853139', by: '한국과학기술연구원', title: '자가충전이 가능한 해수전지 시스템' },
+  { date: '2025.04.01', no: '10-2791774', by: '울산과학기술원', title: '실시간 입자성 물질 모니터링을 이용한 심층 강화학습 기반의 정수처리 자율운전 장치 및 그 방법' },
+  { date: '2025.03.31', no: '10-2791103', by: '울산과학기술원', title: '딥 러닝을 통한 조류 대응 수처리 공정의 최적화 방법' },
+  { date: '2022.03.28', no: '10-2381081', by: '한국수자원공사, 울산과학기술원', title: '광간섭 단층촬영 장치를 이용한 전극 표면 모니터링을 통해 공정 자동화한 축전식 탈염 시스템' },
+  { date: '2018.11.15', no: '10-1920811', by: '울산과학기술원', title: '영상데이터의 딥러닝 처리에 기반하는 수처리 시스템 및 동작 방법' },
+  { date: '2018.10.15', no: '10-1909931', by: '울산과학기술원', title: '영상데이터에 기반하는 수처리 시스템 및 동작 방법' },
+  { date: '2018.08.21', no: '10-1892261', by: '울산과학기술원', title: '광간섭 단층촬영이 가능한 역삼투 나권형 모듈, 이를 포함하는 해수담수화 장치 및 역삼투 나권형 모듈 모니터링 방법' },
+];
