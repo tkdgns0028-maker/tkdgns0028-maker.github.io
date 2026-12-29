@@ -1,12 +1,12 @@
 // 한국어 화면(?lang=ko)의 번역. 왼쪽은 data.js, scenes.js, app.js에 있는 영어 문장 그대로, 오른쪽은 한국어입니다.
 // 영어 문장을 고치면 왼쪽도 똑같이 고쳐야 합니다. 여기에 없는 문장은 영어로 나옵니다.
-// 대표 문구와 번역이 어색한 용어(Current focus, Environmental AI, Energy harvesting 등)는 일부러 영어로 둡니다.
+// 대표 문구와 번역이 어색한 용어(Clean water for nature, Current focus 등)는 일부러 영어로 둡니다.
 const KO = {
   // 메뉴와 공통
   'Research': '연구', 'People': '구성원', 'Publications': '논문·특허', 'Projects': '과제', 'Gallery': '갤러리', 'News': '소식', 'Contact': '문의',
   'Professor': '지도교수', 'Lab members': '연구원·학생', 'Alumni': '졸업생', 'Menu': '메뉴', 'Close': '닫기', 'Skip to content': '본문으로 바로가기', 'WEE Lab home': 'WEE Lab 첫 화면',
   'WEE Lab | Water Environment & Energy research group, PKNU': 'WEE Lab | 국립부경대학교 물환경·에너지 연구실',
-  'WEE Lab (Water Environment & Energy research group) at Pukyong National University. Desalination and water treatment, environmental AI and energy harvesting.': '국립부경대학교 물환경·에너지 연구실(WEE Lab). 해수담수화와 수처리, environmental AI, energy harvesting, 탄소포집을 연구합니다.',
+  'WEE Lab (Water Environment & Energy research group) at Pukyong National University. Desalination and water treatment, environmental AI and energy harvesting.': '국립부경대학교 물환경·에너지 연구실(WEE Lab). 해수담수화와 수처리, 환경 AI, 에너지 추출, 탄소포집을 연구합니다.',
   'Water Environment & Energy research group': '물환경·에너지 연구실', 'Pukyong National University': '국립부경대학교',
 
   // 첫 화면
@@ -31,7 +31,7 @@ const KO = {
   'Fouling characterization': '막오염 특성 분석',
   'Characterizing the effect of NOMs on water treatment systems': '자연유기물(NOM)이 수처리 시스템에 미치는 영향 분석',
   'Investigating membrane fouling driven by natural organic matter (NOM) and algae': '자연유기물(NOM)과 조류에 의한 막오염 연구',
-'Predicting how treatment systems behave, and letting them run themselves.': '수처리 시스템의 거동을 예측하고 스스로 운전하게 합니다.',
+'Environmental AI': '환경 AI', 'Predicting how treatment systems behave, and letting them run themselves.': '수처리 시스템의 거동을 예측하고 스스로 운전하게 합니다.',
   'AI-assisted evaporator design': 'AI 기반 증발기 설계', 'CFD results turned into fast AI predictions for better designs': 'CFD 결과를 학습한 AI의 빠른 예측으로 더 나은 설계 탐색',
   'AI surrogate models trained on CFD results to predict solar evaporator performance quickly': 'CFD 결과를 학습해 태양광 증발기의 성능을 빠르게 예측하는 AI surrogate model',
   'Using the trained models to search for better designs': '학습한 모델을 이용한 더 나은 설계 탐색',
@@ -42,9 +42,9 @@ const KO = {
   'Optimizing operating conditions of water treatment systems for minimum energy consumption': '에너지 소비를 최소화하는 수처리 시스템 운전 조건 최적화',
   'Automation by AI': 'AI 자율운전', 'Automation of electrochemical water treatment systems by reinforcement learning': '강화학습을 이용한 전기화학적 수처리 시스템 자율운전',
   'Automation of drinking water treatment systems by deep learning': '딥러닝을 이용한 정수처리 시스템 자율운전',
-'Drawing and storing electricity from seawater and salinity.': '바닷물과 염분 차이에서 전기를 얻고 저장합니다.',
+'Energy harvesting': '에너지 추출', 'Drawing and storing electricity from seawater and salinity.': '바닷물과 염분 차이에서 전기를 얻고 저장합니다.',
   'Seawater energy': '해수 에너지',
-  'Energy harvesting and storage using seawater batteries (converting sodium ions to metallic form in the battery)': '해수전지를 이용한 energy harvesting 및 저장 (전지 안에서 나트륨 이온을 금속으로 전환)',
+  'Energy harvesting and storage using seawater batteries (converting sodium ions to metallic form in the battery)': '해수전지를 이용한 에너지 추출 및 저장 (전지 안에서 나트륨 이온을 금속으로 전환)',
   'High-density energy storage using hypersaline water': '고염수를 이용한 고밀도 에너지 저장',
   'Salinity energy': '염분차 에너지', 'Transpiration-driven electrokinetic power generator (TEPG), to be announced': 'Transpiration-driven electrokinetic power generator (TEPG), 추후 공개', 'Salinity gradient energy generation, to be announced': '염분차 발전, 추후 공개',
   'Carbon capture': '탄소포집', 'Capturing the carbon dissolved in rivers and other waters.': '하천 등 물에 녹아 있는 탄소를 포집합니다.',
