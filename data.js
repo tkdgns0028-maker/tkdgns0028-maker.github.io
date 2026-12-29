@@ -23,9 +23,6 @@ const RESEARCH = [
       { name: 'Photothermal desalination', scene: 'photothermal', focus: 'Solar evaporation of seawater, resolved by CFD simulation', items: [
         'Computational fluid dynamics (CFD) of solar evaporation: coupled heat transfer, water supply and vapor flow',
         'Comparing evaporator designs and operating conditions by simulation'] },
-      { name: 'AI-assisted evaporator design', scene: 'cfdai', focus: 'CFD results turned into fast AI predictions for better designs', items: [
-        'AI surrogate models trained on CFD results to predict evaporator performance quickly',
-        'Using the trained models to search for better designs'] },
       { name: 'Electrochemical water treatment', scene: 'electrochemical', items: [
         'Developing a system for seawater desalination and water purification using SWB/(M)CDI',
         'Developing an ion-selective water treatment process for resource recovery'] },
@@ -36,6 +33,9 @@ const RESEARCH = [
   { id: 'ai', name: 'Environmental AI', img: 'research-ai.jpg', ratio: '1920/1220',
     line: 'Predicting how treatment systems behave, and letting them run themselves.',
     topics: [
+      { name: 'AI-assisted evaporator design', scene: 'cfdai', focus: 'CFD results turned into fast AI predictions for better designs', items: [
+        'AI surrogate models trained on CFD results to predict solar evaporator performance quickly',
+        'Using the trained models to search for better designs'] },
       { name: 'Prediction by AI', scene: 'prediction', items: [
         'Time-series prediction of the performance of water treatment systems using deep learning and numerical models',
         'Predicting water quality parameters (e.g., oxidant exposures and micropollutant abatement in water)'] },
