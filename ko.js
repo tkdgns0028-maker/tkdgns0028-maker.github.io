@@ -113,7 +113,7 @@ const KO = {
   'Groundwater level prediction using AI': 'AI를 이용한 지하수위 예측', 'Membrane fouling in RO': '역삼투(RO) 막오염', 'Electrochemical system with AI': 'AI를 적용한 전기화학 시스템',
 
   // 논문·특허
-  'Publication types': '논문·특허 구분', 'Journal articles': '학술지 논문', 'Patents': '특허', 'Journal articles (SCIE)': '학술지 논문 (SCIE)', 'Underlined authors are WEE Lab members': '밑줄은 연구실 구성원입니다', 'Last updated': '마지막 갱신',
+  'Publication types': '논문·특허 구분', 'Journal articles': '학술지 논문', 'Patents': '특허', 'Journal articles (SCIE)': '학술지 논문 (SCIE)', 'Underlined authors are WEE Lab members': '밑줄은 연구실 구성원입니다', 'IF and JCR rank: JCR 2026 release (category with the highest JIF percentile)': 'IF와 JCR 순위는 2026년 발표 기준 (JIF Percentile이 가장 높은 분야)', 'Last updated': '마지막 갱신',
   'Search publications': '논문 검색', 'Search title, author or journal': '제목, 저자, 학술지로 검색 (영문)', 'Only since joining PKNU': '부경대 부임 이후만 보기', 'No papers match. Try a shorter search.': '찾는 논문이 없습니다. 더 짧게 검색해 보세요.',
   'Registered patents, Republic of Korea': '대한민국 등록특허', 'Prof. Sanghun Park is an inventor on each patent': '모든 특허에 박상훈 교수가 발명자로 참여했습니다',
 
