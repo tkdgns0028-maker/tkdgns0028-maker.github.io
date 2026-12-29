@@ -2,6 +2,18 @@
 // 영어 문장을 고치면 왼쪽도 똑같이 고쳐야 합니다. 여기에 없는 문장은 영어로 나옵니다.
 // 대표 문구와 번역이 어색한 용어(Clean water for nature, Current focus 등)는 일부러 영어로 둡니다.
 const KO = {
+  // 연구 소개글
+  'Why it matters': '왜 중요한가', 'Our approach': '우리의 접근', 'Sources': '출처', 'Desalination energy review, 2020': '담수화 에너지 리뷰 논문, 2020', 'IPCC AR6 factsheet': 'IPCC 제6차 평가보고서 자료',
+  "Clean water takes energy, and making energy leaves carbon behind. We study water, energy and carbon as one problem, and use AI to connect them.": "깨끗한 물을 만들려면 에너지가 들고, 에너지를 만들면 탄소가 나옵니다. 우리는 물, 에너지, 탄소를 하나의 문제로 보고 AI로 연결해 연구합니다.",
+  "About 2.1 billion people still lack safely managed drinking water, and climate change is making rivers and reservoirs less dependable. The sea is a source that does not run dry, but seawater desalination takes about 3.5 to 4.5 kWh of electricity for every cubic meter of water, and fouling pushes that cost up further.": "세계 인구 약 21억 명이 아직 안전하게 관리되는 식수를 쓰지 못하고, 기후변화로 강과 댐의 물도 점점 불안정해지고 있습니다. 바다는 마르지 않는 수원이지만, 해수담수화에는 물 1톤당 약 3.5~4.5 kWh의 전기가 들고 막오염은 그 비용을 더 높입니다.",
+  "We lower the energy that clean water needs. We combine membranes with electrochemical processes, use sunlight directly as heat, and find out what fouls a membrane so that it can be prevented.": "깨끗한 물을 만드는 데 드는 에너지를 줄입니다. 분리막과 전기화학 공정을 결합하고, 햇빛을 열로 바로 이용하며, 막오염의 원인을 밝혀 미리 막을 방법을 찾습니다.",
+  "Source water changes with the season, the weather and algal blooms, yet many plants still depend on fixed settings and the experience of operators. When the response comes late, energy and chemicals are wasted and water quality is put at risk.": "원수의 수질은 계절과 날씨, 녹조에 따라 계속 바뀌지만, 많은 시설이 아직 정해진 설정값과 운전자의 경험에 의존합니다. 대응이 늦으면 에너지와 약품이 낭비되고 수질도 위험해집니다.",
+  "We build models that learn from operating data and simulations, see changes coming, and choose the best design or operating condition. We also look at why a model gives its answer, so that people can trust it in the field.": "운전 데이터와 시뮬레이션을 학습해 변화를 미리 예측하고, 가장 좋은 설계와 운전 조건을 찾는 모델을 만듭니다. 현장에서 믿고 쓸 수 있도록 모델이 그런 답을 낸 이유도 함께 살펴봅니다.",
+  "Solar and wind power rise and fall with the weather, so clean electricity has to be stored. Today's batteries rely on lithium, which is found in limited places, while sodium is everywhere in the sea. The difference in salinity between seawater and fresh water is also an energy source that is still largely unused.": "태양광과 풍력은 날씨에 따라 발전량이 달라져 전기를 저장할 방법이 필요합니다. 지금의 배터리는 산지가 한정된 리튬에 의존하지만, 나트륨은 바다 어디에나 있습니다. 바닷물과 민물의 염분 차이도 아직 거의 쓰이지 않는 에너지원입니다.",
+  "We store electricity in the sodium of seawater and draw power from salinity and evaporation. Joined with desalination, the same seawater can give both water and energy.": "바닷물의 나트륨에 전기를 저장하고, 염분 차이와 증발에서 전기를 얻습니다. 담수화와 결합하면 같은 바닷물에서 물과 에너지를 함께 얻을 수 있습니다.",
+  "Net zero needs carbon removal as well as deep emission cuts, because some sectors cannot stop emitting completely. Natural water is part of the picture: rivers and streams release about 1.8 billion tonnes of carbon to the air every year.": "배출을 완전히 없애기 어려운 산업이 있어, 탄소중립에는 배출 감축과 함께 탄소 제거도 필요합니다. 자연의 물도 중요한 통로입니다. 강과 하천에서는 해마다 약 18억 톤의 탄소가 대기로 나옵니다.",
+  "We capture carbon while it is still dissolved in water, using electricity instead of added chemicals. We also count the electricity used, to find the places where capture truly lowers emissions.": "탄소가 물에 녹아 있을 때 약품을 넣는 대신 전기로 포집합니다. 이때 쓰는 전기까지 계산해, 실제로 배출이 줄어드는 곳을 찾습니다.",
+
   // 메뉴와 공통
   'Research': '연구', 'People': '구성원', 'Publications': '논문·특허', 'Projects': '과제', 'Gallery': '갤러리', 'News': '소식', 'Contact': '문의',
   'Professor': '지도교수', 'Lab members': '연구원·학생', 'Alumni': '졸업생', 'Menu': '메뉴', 'Close': '닫기', 'Skip to content': '본문으로 바로가기', 'WEE Lab home': 'WEE Lab 첫 화면',

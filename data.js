@@ -13,9 +13,13 @@ const LAB = {
 };
 
 // topics의 focus: 지금 집중하는 주제에만 적는 한 줄 설명. 적으면 Research 맨 위 Current focus에 나오고 표시가 붙습니다.
+const RESEARCH_LEAD = "Clean water takes energy, and making energy leaves carbon behind. We study water, energy and carbon as one problem, and use AI to connect them.";
 const RESEARCH = [
   { id: 'water', name: 'Water treatment', img: 'research-water.jpg', ratio: '1920/2212',
     line: 'Making seawater and source water clean with less energy.',
+    why: "About 2.1 billion people still lack safely managed drinking water, and climate change is making rivers and reservoirs less dependable. The sea is a source that does not run dry, but seawater desalination takes about 3.5 to 4.5 kWh of electricity for every cubic meter of water, and fouling pushes that cost up further.",
+    how: "We lower the energy that clean water needs. We combine membranes with electrochemical processes, use sunlight directly as heat, and find out what fouls a membrane so that it can be prevented.",
+    src: [["WHO/UNICEF, 2025", "https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef"], ["Desalination energy review, 2020", "https://www.frontiersin.org/journals/sustainable-cities/articles/10.3389/frsc.2020.00009/full"]],
     topics: [
       { name: 'Desalination', scene: 'desalination', items: [
         'Seawater desalination based on membrane filtration (RO, NF, etc.)',
@@ -32,6 +36,9 @@ const RESEARCH = [
     papers: ['The impact of nanoplastics', 'Characterization of algal organic matter', 'Influence of organic matter on seawater battery'] },
   { id: 'ai', name: 'Environmental AI', img: 'research-ai.jpg', ratio: '1920/1220',
     line: 'Predicting how treatment systems behave, and letting them run themselves.',
+    why: "Source water changes with the season, the weather and algal blooms, yet many plants still depend on fixed settings and the experience of operators. When the response comes late, energy and chemicals are wasted and water quality is put at risk.",
+    how: "We build models that learn from operating data and simulations, see changes coming, and choose the best design or operating condition. We also look at why a model gives its answer, so that people can trust it in the field.",
+    src: [],
     topics: [
       { name: 'AI-assisted evaporator design', scene: 'cfdai', focus: 'CFD results turned into fast AI predictions for better designs', items: [
         'AI surrogate models trained on CFD results to predict solar evaporator performance quickly',
@@ -48,6 +55,9 @@ const RESEARCH = [
     papers: ['A trend-aware machine learning', 'A Physically Interpretable Transfer', 'Automation of membrane capacitive'] },
   { id: 'energy', name: 'Energy harvesting', img: '',
     line: 'Drawing and storing electricity from seawater and salinity.',
+    why: "Solar and wind power rise and fall with the weather, so clean electricity has to be stored. Today's batteries rely on lithium, which is found in limited places, while sodium is everywhere in the sea. The difference in salinity between seawater and fresh water is also an energy source that is still largely unused.",
+    how: "We store electricity in the sodium of seawater and draw power from salinity and evaporation. Joined with desalination, the same seawater can give both water and energy.",
+    src: [],
     topics: [
       { name: 'Seawater energy', scene: 'seawater', items: [
         'Energy harvesting and storage using seawater batteries (converting sodium ions to metallic form in the battery)',
@@ -58,6 +68,9 @@ const RESEARCH = [
     papers: ['Continuous desalination and high-density', 'Energy storage capability of seawater', 'Simultaneous energy storage'] },
   { id: 'carbon', name: 'Carbon capture', img: '',
     line: 'Capturing the carbon dissolved in rivers and other waters.',
+    why: "Net zero needs carbon removal as well as deep emission cuts, because some sectors cannot stop emitting completely. Natural water is part of the picture: rivers and streams release about 1.8 billion tonnes of carbon to the air every year.",
+    how: "We capture carbon while it is still dissolved in water, using electricity instead of added chemicals. We also count the electricity used, to find the places where capture truly lowers emissions.",
+    src: [["IPCC AR6 factsheet", "https://www.ipcc.ch/report/ar6/wg3/downloads/outreach/IPCC_AR6_WGIII_Factsheet_CDR.pdf"], ["Raymond et al., Nature, 2013", "https://pubs.usgs.gov/publication/70171523"]],
     topics: [
       { name: 'Electrochemical carbon capture', scene: 'phswing', focus: 'Dissolved carbon turned into CO₂ gas or solid CaCO₃', items: [
         'Turning dissolved inorganic carbon (DIC) into CO₂ gas or solid CaCO₃ by an electrochemical pH swing',
