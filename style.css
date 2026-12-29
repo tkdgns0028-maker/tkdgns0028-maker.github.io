@@ -31,11 +31,16 @@ nav a[aria-current]{color:var(--navy);box-shadow:inset 0 -3px var(--blue)}
 .drop>button{border:0;background:none;padding:10px 12px}
 .drop>button::after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
 .drop>button.on{color:var(--navy);box-shadow:inset 0 -3px var(--blue)}
-.drop>div{display:none;position:absolute;left:0;top:100%;background:#fff;border:1px solid var(--line);min-width:170px;padding:6px 0}
+.drop>div{display:none;position:absolute;left:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #22336b1a;min-width:170px;padding:6px}
 .drop.open>div{display:block}
 @media(hover:hover) and (min-width:1001px){.drop:hover>div{display:block}}
-.drop>div a{display:block;padding:10px 16px;white-space:nowrap}.drop>div a[aria-current]{box-shadow:none}
-.drop>div a:hover{background:#f3f5f8}
+.drop>div a{display:block;padding:10px 14px;white-space:nowrap;border-radius:8px}.drop>div a[aria-current]{box-shadow:none}
+/* 메뉴에 마우스를 올리면 옅은 파란 배경이 나타남 */
+@media(hover:hover) and (min-width:1001px){
+  nav>a,.drop>button{border-radius:8px;transition:background .15s}
+  nav>a[aria-current],.drop>button.on{border-radius:8px 8px 0 0}
+  nav>a:hover,.drop>button:hover,.drop:hover>button,.drop>div a:hover{background:#eaf1f8;color:var(--navy)}
+}
 
 .hero{padding:clamp(32px,6vh,68px) var(--pad) 28px}
 .hero p{font-size:18px;margin-top:12px;max-width:40em}
@@ -135,7 +140,7 @@ footer b{color:var(--navy)}footer div{max-width:32em}
   #menu{display:block;min-height:44px;padding:0 18px;border:1px solid var(--navy);color:var(--navy);border-radius:4px;background:none;font-weight:700}
   nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px;flex-direction:column;gap:0;margin:0}
   nav.open{display:flex}
-  .drop>button{display:none}.drop>div,.drop.open>div{display:block;position:static;border:0;padding:0}.drop>div a{padding:12px 0}
+  .drop>button{display:none}.drop>div,.drop.open>div{display:block;position:static;border:0;padding:0;box-shadow:none}.drop>div a{padding:12px 0}
   nav a{font-size:19px;padding:12px 0}nav a[aria-current]{box-shadow:none;text-decoration:underline}
   .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .person{grid-template-columns:180px minmax(0,1fr);gap:24px 32px}.who .face{width:160px}.person .row{grid-template-columns:minmax(0,1fr)}
