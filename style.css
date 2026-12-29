@@ -117,6 +117,7 @@ figure{margin-top:20px}figure button{border:0;background:none;padding:0;display:
 .tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .tag[data-type=학회]{background:var(--navy);color:#fff}
 .tag[data-type=논문]{background:#e3eef8;border-color:#e3eef8}
+.tag[data-type=교류]{background:var(--blue-text);border-color:var(--blue-text);color:#fff}
 .tag[data-type=MT]{border-color:var(--blue-text);color:var(--blue-text)}
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;grid-auto-flow:dense}
 .photos .big{grid-column:span 2}
