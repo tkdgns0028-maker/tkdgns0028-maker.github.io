@@ -93,6 +93,8 @@ const PROFESSOR = {
     ['2022 – 2023', 'Postdoctoral Fellow', 'Korea Institute of Science and Technology (KIST)'],
     ['2021 – 2022', 'Postdoctoral Fellow', 'Ulsan National Institute of Science and Technology (UNIST)']],
   interests: [
+    ['Carbon capture', 'Assessing how much carbon can be captured from water / Effects of dissolved substances on capture'],
+    ['Photothermal desalination', 'CFD simulation of solar evaporation / AI-assisted evaporator design'],
     ['Water treatment', 'Drinking water production / Membrane filtration / Electrochemical water treatment'],
     ['Electrochemical desalination', 'Developing a system for seawater desalination and water purification using SWB/CDI'],
     ['Deep learning', 'Developing an intelligent model for a water treatment system / Optimizing water treatment process'],
@@ -148,6 +150,7 @@ const PROJECTS = [
 
 // 소식. 새 소식은 날짜가 최근인 것부터 위에 적습니다.
 // type: '학회' | '논문' | '연구실' | '교류' | 'MT'   place(장소), people(참여 학생), first(제1저자), note(둘째 줄)는 없으면 빼도 됩니다.
+// type마다 소식 화면에 고르는 버튼이 자동으로 생깁니다.
 // 첫 화면에는 논문을 뺀 최근 소식 3개가 나옵니다(논문은 Recent papers에 따로 있음).
 // 학회는 시작일만, 논문은 학술지에 실린 호의 연월을 적습니다.
 const NEWS = [
