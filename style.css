@@ -147,6 +147,14 @@ dialog img{max-height:76vh;margin:auto}dialog p{margin:10px 0}
 footer{border-top:1px solid var(--line);margin-top:24px;color:var(--soft);font-size:15px;padding:32px var(--pad) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px}
 footer b{color:var(--navy)}footer div{max-width:32em}
 
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:44px}
+.ask article{background:#ecf2f8;border-radius:16px;padding:32px;display:flex;flex-direction:column}
+.ask h2{font-size:26px;margin-bottom:10px}.ask .key{margin-top:18px}.ask ul{margin:4px 0 24px}
+.ask li{position:relative;padding-left:18px;margin-top:4px}.ask li::before{content:'';position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;text-decoration:none;align-self:flex-start;margin-top:auto}
+.btn:hover{background:#2a72b5;border-color:#2a72b5;color:#fff}.btn.line{background:#fff;color:var(--navy)}.btn.line:hover{background:#eaf1f8}
+.maps{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
+
 @media(max-width:1000px){
   #menu{display:block;min-height:44px;padding:0 18px;border:1px solid var(--navy);color:var(--navy);border-radius:4px;background:none;font-weight:700}
   nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px;flex-direction:column;gap:0;margin:0}
@@ -173,3 +181,4 @@ footer b{color:var(--navy)}footer div{max-width:32em}
   .jump a{font-size:15px;min-height:52px;gap:8px;justify-content:flex-start;border-radius:10px;border:0}.jump svg{width:22px;height:22px}
   .area .topic{padding:18px}.area-head{gap:14px}.area-head svg{width:52px;height:52px;padding:10px}.area{scroll-margin-top:150px}
 }
+@media(max-width:720px){.ask{grid-template-columns:minmax(0,1fr)}.ask article{padding:22px}.maps .btn{flex:1 1 100%}}

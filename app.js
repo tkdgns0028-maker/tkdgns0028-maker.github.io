@@ -67,7 +67,9 @@
     gallery: () => head('Gallery') + `<section class="band"><ul class="photos">${GALLERY.map(shot).join('')}</ul></section>
       <section class="band"><div class="top"><h2>JJoggo, the mascot of WEE Lab</h2><a class="more" href="${LAB.mascot}">JJoggolog on Instagram</a></div><ul class="photos">${MASCOT.map(shot).join('')}</ul></section>`,
     news: () => head('News') + `<section class="band">${news(NEWS)}</section>`,
-    contact: () => head('Contact') + `<section class="band">${row('Address', [`<li>${esc(LAB.address)}<br><a href="${LAB.map}">Open in Google Maps</a></li>`])}${row('Tel', [`<li>${LAB.tel}</li>`])}${row('Email', [`<li><a href="mailto:${LAB.email}">${LAB.email}</a></li>`])}</section>`,
+    contact: () => head('Contact', esc(CONTACT_LEAD)) + `<section class="band"><div class="ask">${CONTACT.map(c => `<article><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p><p class="key">Please include</p><ul>${c.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="mailto:${LAB.email}?subject=${encodeURIComponent(c.subject)}">${esc(c.button)}</a></article>`).join('')}</div>
+      ${row('Email', [`<li><a href="mailto:${LAB.email}">${LAB.email}</a></li>`])}${row('Tel', [`<li>${LAB.tel}</li>`])}${row('Address', [`<li><span>${esc(LAB.address)}</span></li>`, `<li lang="ko"><span>${esc(LAB.addressKo)}</span></li>`])}${row('Getting here', [`<li><span>${esc(LAB.subway)}</span></li>`])}
+      <div class="maps"><a class="btn line" href="${LAB.map}">Open in Google Maps</a><a class="btn line" href="${LAB.naverMap}">Open in Naver Map</a></div></section>`,
   };
 
   function list() {

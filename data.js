@@ -3,7 +3,10 @@
 const LAB = {
   tel: '+82-51-629-6527',
   email: 'park@pknu.ac.kr',
-  address: 'Room 4217, Chungmu Hall, Pukyong National University, 45 Yongso-ro, Nam-gu, Busan 48513, Republic of Korea',
+  address: 'Room 217, Chungmu Hall, Pukyong National University, 45 Yongso-ro, Nam-gu, Busan 48513, Republic of Korea',
+  addressKo: '부산광역시 남구 용소로 45 국립부경대학교 대연캠퍼스 충무관 217호 (48513)',
+  subway: "Busan Metro Line 2, Kyungsung Univ.·Pukyong Nat'l Univ. Station, Exit 3",
+  naverMap: 'https://map.naver.com/p/search/' + encodeURIComponent('부산광역시 남구 용소로 45'),
   scholar: 'https://scholar.google.com/citations?user=tO4_US4AAAAJ&hl=ko',
   map: 'https://www.google.com/maps/search/?api=1&query=35.134997,129.1024',
   mascot: 'https://www.instagram.com/jjoggolog/',
@@ -166,4 +169,13 @@ const GALLERY = [
 const MASCOT = [
   { img: 'g22.jpg', text: "JJoggo's daily life 2" }, { img: 'g19.jpg', text: "JJoggo's daily life 5" }, { img: 'g20.jpg', text: "JJoggo's daily life 4" },
   { img: 'g21.jpg', text: "JJoggo's daily life 3" }, { img: 'g23.jpg', text: "JJoggo's daily life 1" }, { img: 'g06.jpg', text: "JJoggo's daily life 6" }, { img: 'g05.jpg', text: "JJoggo getting some love" },
+];
+
+// Contact 화면의 안내 칸. subject는 메일 제목으로 미리 들어갑니다.
+const CONTACT_LEAD = 'Questions about our research, joining the lab or working together are always welcome.';
+const CONTACT = [
+  { title: 'Join the lab', text: 'Interested in water, energy, carbon capture or AI? We welcome inquiries from prospective graduate students, undergraduate interns and postdocs.',
+    list: ['Your CV and transcript', 'The research topic that interests you', 'When you would like to start'], button: 'Email about joining', subject: '[WEE Lab] Joining the lab' },
+  { title: 'Work with us', text: 'We welcome joint research and technical discussions with universities, institutes and companies.',
+    list: ['The problem or idea you have in mind', 'Your organization', 'Your expected schedule'], button: 'Email about collaboration', subject: '[WEE Lab] Research collaboration' },
 ];
