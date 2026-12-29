@@ -1,7 +1,7 @@
 @font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.subset.woff2) format('woff2')}
 /* 강조색 두 가지만 씁니다. navy는 기존 홈페이지의 남색, blue는 로고의 파란색입니다. */
-:root{--navy:#22336b;--blue:#4a90c8;--ink:#22252b;--soft:#5b616c;--red:#e02400;--line:#dcdfe4;--pad:max(20px,calc((100vw - 1160px)/2))}
+:root{--navy:#22336b;--blue:#4a90c8;--blue-text:#2b6ca3;--ink:#22252b;--soft:#5b616c;--red:#e02400;--line:#dcdfe4;--pad:max(20px,calc((100vw - 1160px)/2))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:100px}
 body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:500 16px/1.65 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-wrap:break-word;overflow-x:clip}
@@ -108,7 +108,16 @@ figure{margin-top:20px}figure button{border:0;background:none;padding:0;display:
 .track s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--blue)}
 .axis{position:relative;height:26px;font-size:14px;color:var(--soft)}.axis span{position:absolute}
 
-.news li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+/* 소식 칸은 모두 같은 높이입니다. */
+.news{display:grid;grid-auto-rows:1fr}
+.news li{display:grid;grid-template-columns:110px 84px minmax(0,1fr);gap:0 28px;padding:16px 0;min-height:92px;border-top:1px solid var(--line);align-items:center}
+.news h3{font-size:18px;line-height:1.5}.news .at{font-weight:500;color:var(--blue-text)}.news p{font-size:15px;margin-top:4px}.news p b{color:var(--ink);margin-right:8px}
+.news .date{line-height:27px;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;width:84px;border-radius:4px;font-size:14px;line-height:1;border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.tag[data-type=학회]{background:var(--navy);color:#fff}
+.tag[data-type=논문]{background:#e3eef8;border-color:#e3eef8}
+.tag[data-type=MT]{border-color:var(--blue-text);color:var(--blue-text)}
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;grid-auto-flow:dense}
 .photos .big{grid-column:span 2}
 .photos button{display:block;width:100%;border:0;padding:0;background:none;text-align:left}
@@ -139,6 +148,6 @@ footer b{color:var(--navy)}footer div{max-width:32em}
   .year{gap:4px}.year h2{position:static}
   .when{flex-basis:100%}
   .alumni li{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.alumni li>*{grid-column:2}.alumni li>.face{grid-column:1;grid-row:1/4;align-self:start;width:84px;font-size:20px}
-  .news li{grid-template-columns:minmax(0,1fr)}
+  .news li{grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-content:start}.news li>div{grid-column:1/-1;align-self:start}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{height:180px}
 }
