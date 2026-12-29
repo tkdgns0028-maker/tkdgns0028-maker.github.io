@@ -146,15 +146,16 @@ const { SCENES, startScene, startHome } = (() => {
         k.pill('CaCO₃', mix(318, 282 + i * 40, dn), mix(y, Tp + H - 14 - (i % 2) * 20, dn), S, sol * out); }
       k.text('CO₂ gas', 155, 27, V, 16, 'center', 700); k.text('Acid side', 155, 260, R, 15, 'center', 700); k.text('Base side', 325, 260, '#4a62c9', 15, 'center', 700);
     } },
-    // 강을 따라 채수하고, 지점별 포집 용량을 재고, 사이 구간까지 지도로 표시. 강 모양과 값은 실제가 아닌 예시
-    carbonmap: { steps: ['Sample along the river', 'Measure capture capacity', 'Map the reduction potential'], at: [0, .34, .64], draw(k, c, p) {
+    // 강을 따라 채수하고, 지점별 유기물질과 포집 용량을 비교하고, 사이 구간까지 지도로 표시. 강 모양과 값은 실제가 아닌 예시
+    carbonmap: { steps: ['Sample along the river', 'Compare organic matter and capture', 'Map the reduction potential'], at: [0, .34, .64], draw(k, c, p) {
       const out = 1 - seg(p, .95, 1), n = 90, f = u => [20 + 440 * u, 150 + 46 * Math.sin(u * 7.2 + .4) + 14 * Math.sin(u * 15)], P = Array.from({ length: n + 1 }, (_, i) => f(i / n));
       const at = [.07, .23, .4, .57, .75, .92], v = [.25, .6, .95, .45, .8, .3], val = u => { if (u <= at[0]) return v[0]; for (let i = 0; i < 5; i++) if (u <= at[i + 1]) return mix(v[i], v[i + 1], ez((u - at[i]) / (at[i + 1] - at[i]))); return v[5]; };
       c.lineCap = c.lineJoin = 'round'; k.line([[176, 268], [205, 236], f(.4)], '#cfe3f4', 12); k.line([[352, 24], [330, 66], f(.7)], '#cfe3f4', 12); k.line(P, '#a9cde9', 26);
       const m = seg(p, .64, .88) * 1.05; c.save(); c.globalAlpha *= out; for (let i = 0; i < n && i / n < m; i++) k.line([P[i], P[i + 1]], ramp(HEAT.slice(1), val(i / n)), 26); c.restore(); c.lineCap = 'butt';
       for (let i = 0; i < 14; i++) { const u = fr(p * 2 + i / 14), [x, y] = f(u); k.dot(x, y + (rr(i) - .5) * 14, 2.6, '#fff', .9 * Math.sin(Math.PI * u)); }
       at.forEach((u, i) => { const [x, y] = f(u), a = seg(p, .02 + i * .045, .08 + i * .045) * out, g = seg(p, .35 + i * .035, .45 + i * .035), h = 50 * v[i] * g; c.save(); c.globalAlpha *= a; k.dot(x, y, 9 * (1.5 - .5 * a), '#fff'); k.dot(x, y, 6 * (1.5 - .5 * a), N);
-        const by = y - 24; if (g > 0) { k.box(x - 9, by - 50, 18, 50, '#fff', G, 1.2); k.box(x - 9, by - h, 18, h, V); } else { const q = by - 6 - 10 * a; k.box(x - 4, q - 14, 8, 6, N); k.box(x - 8, q - 8, 16, 20, '#fff', N, 1.6, 3); k.box(x - 6.6, q, 13.2, 10.6, '#8fc0e6', null, 1, 2); } c.restore(); });
+        const by = y - 24; if (g > 0) { const o = 50 * [.7, .35, .55, .8, .3, .5][i] * g; k.box(x - 16, by - 50, 14, 50, '#fff', G, 1.2); k.box(x - 16, by - o, 14, o, S); k.box(x + 2, by - 50, 14, 50, '#fff', G, 1.2); k.box(x + 2, by - h, 14, h, V); } else { const q = by - 6 - 10 * a; k.box(x - 4, q - 14, 8, 6, N); k.box(x - 8, q - 8, 16, 20, '#fff', N, 1.6, 3); k.box(x - 6.6, q, 13.2, 10.6, '#8fc0e6', null, 1, 2); } c.restore(); });
+      k.box(12, 12, 12, 12, S); k.text('Organic matter', 31, 23, D, 14, 'left'); k.box(12, 34, 12, 12, V); k.text('Capture capacity', 31, 45, D, 14, 'left');
       k.text('Low', 334, 264, D, 14, 'right'); for (let i = 0; i < 40; i++) { c.fillStyle = ramp(HEAT.slice(1), i / 39); c.fillRect(342 + i * 2, 254, 2.2, 10); } k.text('High', 430, 264, D, 14, 'left');
     } },
   };

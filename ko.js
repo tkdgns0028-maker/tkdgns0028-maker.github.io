@@ -12,7 +12,7 @@ const KO = {
   "Solar and wind power rise and fall with the weather, so clean electricity has to be stored. Today's batteries rely on lithium, which is found in limited places, while sodium is everywhere in the sea. The difference in salinity between seawater and fresh water is also an energy source that is still largely unused.": "태양광과 풍력은 날씨에 따라 발전량이 달라져 전기를 저장할 방법이 필요합니다. 지금의 배터리는 산지가 한정된 리튬에 의존하지만, 나트륨은 바다 어디에나 있습니다. 바닷물과 민물의 염분 차이도 아직 거의 쓰이지 않는 에너지원입니다.",
   "We store electricity in the sodium of seawater and draw power from salinity and evaporation. Joined with desalination, the same seawater can give both water and energy.": "바닷물의 나트륨에 전기를 저장하고, 염분 차이와 증발에서 전기를 얻습니다. 담수화와 결합하면 같은 바닷물에서 물과 에너지를 함께 얻을 수 있습니다.",
   "Net zero needs carbon removal as well as deep emission cuts, because some sectors cannot stop emitting completely. Natural water is part of the picture: rivers and streams release about 1.8 billion tonnes of carbon to the air every year.": "배출을 완전히 없애기 어려운 산업이 있어, 탄소중립에는 배출 감축과 함께 탄소 제거도 필요합니다. 자연의 물도 중요한 통로입니다. 강과 하천에서는 해마다 약 18억 톤의 탄소가 대기로 나옵니다.",
-  "We capture carbon while it is still dissolved in water, using electricity instead of added chemicals. We also count the electricity used, to find the places where capture truly lowers emissions.": "탄소가 물에 녹아 있을 때 약품을 넣는 대신 전기로 포집합니다. 이때 쓰는 전기까지 계산해, 실제로 배출이 줄어드는 곳을 찾습니다.",
+  "We assess how much carbon could be captured from water, and study how the substances dissolved in the water affect that capture.": "물에서 탄소를 얼마나 포집할 수 있는지 그 잠재량을 평가하고, 물속에 녹아 있는 물질이 포집에 어떤 영향을 주는지 연구합니다.",
 
   // 메뉴와 공통
   'Research': '연구', 'People': '구성원', 'Publications': '논문·특허', 'Projects': '과제', 'Gallery': '갤러리', 'News': '소식', 'Contact': '문의',
@@ -63,9 +63,9 @@ const KO = {
   'Electrochemical carbon capture': '전기화학적 탄소포집', 'Dissolved carbon turned into CO₂ gas or solid CaCO₃': '물에 녹은 탄소를 CO₂ 기체나 CaCO₃ 고체로 전환',
   'Turning dissolved inorganic carbon (DIC) into CO₂ gas or solid CaCO₃ by an electrochemical pH swing': '전기화학적 pH swing으로 용존무기탄소(DIC)를 CO₂ 기체나 CaCO₃ 고체로 전환',
   'Linking water quality to capture capacity and energy use': '수질과 포집 용량, 에너지 사용량의 관계 규명',
-  'Carbon reduction potential mapping': '탄소저감 잠재지도', 'Finding where capture gives a net carbon reduction': '포집으로 탄소가 실제로 줄어드는 곳 찾기',
-  'Surveying DIC and water quality along rivers through the seasons': '계절에 따른 하천의 용존무기탄소(DIC)와 수질 조사',
-  'Mapping where capture gives a net carbon reduction after the electricity it uses': '사용한 전력을 고려해도 탄소가 순감축되는 곳을 지도로 표시',
+  'Carbon reduction potential mapping': '탄소저감 잠재지도', 'How organic matter relates to capture potential, shown on a map': '유기물질과 탄소포집 잠재량의 관계를 지도로 표현',
+  'Surveying DIC, organic matter and water quality along rivers through the seasons': '계절에 따른 하천의 용존무기탄소(DIC), 유기물질, 수질 조사',
+  'Interpreting how organic matter relates to carbon capture potential, and showing the result on a map': '유기물질과 탄소포집 잠재량의 연관성을 해석하고 지도로 표시',
 
   // 연구 그림 속 글자
   'Seawater in': '바닷물 유입', 'Sodium stored': '나트륨 저장', 'Organics and salts held back': '유기물과 염 제거', 'Seawater battery': '해수전지', 'Nanofiltration': '나노여과', 'Sodium metal': '금속 나트륨', 'Fresh water': '담수',
@@ -79,7 +79,7 @@ const KO = {
   'Charge: sodium ions become metal': '충전: 나트륨 이온이 금속으로', 'Store': '저장', 'Discharge: electricity returns': '방전: 전기로 회수', 'Seawater': '바닷물', 'Stored energy': '저장된 에너지',
   'Water climbs the material': '물이 소재를 타고 올라감', 'Water evaporates': '물이 증발', 'Current flows': '전류가 흐름', 'Porous material': '다공성 소재', 'Water': '물',
   'Electrodes shift the pH': '전극이 pH를 바꿈', 'Acid side: CO₂ gas': '산성 쪽: CO₂ 기체', 'Base side: solid CaCO₃': '염기성 쪽: CaCO₃ 고체', 'CO₂ gas': 'CO₂ 기체', 'Acid side': '산성 쪽', 'Base side': '염기성 쪽',
-  'Sample along the river': '하천을 따라 채수', 'Measure capture capacity': '포집 용량 측정', 'Map the reduction potential': '저감 잠재량을 지도로', 'Low': '낮음', 'High': '높음',
+  'Sample along the river': '하천을 따라 채수', 'Compare organic matter and capture': '유기물질과 포집량 비교', 'Organic matter': '유기물질', 'Capture capacity': '포집 용량', 'Map the reduction potential': '저감 잠재량을 지도로', 'Low': '낮음', 'High': '높음',
   'Capacitive deionization': '축전식 탈염', 'Clean water': '깨끗한 물', 'Stored electricity': '저장된 전기',
 
   // 구성원

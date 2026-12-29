@@ -69,15 +69,15 @@ const RESEARCH = [
   { id: 'carbon', name: 'Carbon capture', img: '',
     line: 'Capturing the carbon dissolved in rivers and other waters.',
     why: "Net zero needs carbon removal as well as deep emission cuts, because some sectors cannot stop emitting completely. Natural water is part of the picture: rivers and streams release about 1.8 billion tonnes of carbon to the air every year.",
-    how: "We capture carbon while it is still dissolved in water, using electricity instead of added chemicals. We also count the electricity used, to find the places where capture truly lowers emissions.",
+    how: "We assess how much carbon could be captured from water, and study how the substances dissolved in the water affect that capture.",
     src: [["IPCC AR6 factsheet", "https://www.ipcc.ch/report/ar6/wg3/downloads/outreach/IPCC_AR6_WGIII_Factsheet_CDR.pdf"], ["Raymond et al., Nature, 2013", "https://pubs.usgs.gov/publication/70171523"]],
     topics: [
       { name: 'Electrochemical carbon capture', scene: 'phswing', focus: 'Dissolved carbon turned into CO₂ gas or solid CaCO₃', items: [
         'Turning dissolved inorganic carbon (DIC) into CO₂ gas or solid CaCO₃ by an electrochemical pH swing',
         'Linking water quality to capture capacity and energy use'] },
-      { name: 'Carbon reduction potential mapping', scene: 'carbonmap', focus: 'Finding where capture gives a net carbon reduction', items: [
-        'Surveying DIC and water quality along rivers through the seasons',
-        'Mapping where capture gives a net carbon reduction after the electricity it uses'] }],
+      { name: 'Carbon reduction potential mapping', scene: 'carbonmap', focus: 'How organic matter relates to capture potential, shown on a map', items: [
+        'Surveying DIC, organic matter and water quality along rivers through the seasons',
+        'Interpreting how organic matter relates to carbon capture potential, and showing the result on a map'] }],
     papers: [] },
 ];
 
