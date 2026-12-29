@@ -16,6 +16,7 @@
     '학회': '<rect x="2" y="2.5" width="12" height="8" rx="1"/><path d="M8 10.5v3M5 13.5h6"/>',
     '논문': '<path d="M3.5 1.5h6l3 3v10h-9zM5.8 7.5h4.4M5.8 10.5h4.4"/>',
     '연구실': '<path d="M6 1.5h4M6.8 1.5v4.6L3 13a1 1 0 0 0 .9 1.5h8.2A1 1 0 0 0 13 13L9.2 6.1V1.5M4.8 10.5h6.4"/>',
+    '교류': '<path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3"/>',
     'MT': '<path d="M1.5 13.5 6.5 4l3.2 6M8.2 7.2 10 5l4.5 8.5z"/>',
   };
   const tag = t => `<b class="tag" data-type="${esc(t)}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[t] || ''}</svg>${esc(t)}</b>`;
