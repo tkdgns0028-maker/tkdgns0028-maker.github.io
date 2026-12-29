@@ -205,3 +205,5 @@ footer b{color:var(--navy)}footer div{max-width:32em}
 @media(max-width:720px){.subtabs a{flex:1;justify-content:center;padding:0 10px}.patents li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.focus ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.focus{padding:20px 16px}.focus ul{grid-template-columns:minmax(0,1fr);gap:10px}.focus a{padding:16px}.focus b{margin-bottom:6px}.focus p{margin-top:4px}}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:28px}.why h3{color:var(--c);font-size:19px;margin-bottom:8px}.why p{line-height:1.7}.why .src{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:720px){.why{grid-template-columns:minmax(0,1fr)}}
