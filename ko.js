@@ -18,7 +18,7 @@ const KO = {
   'Research': '연구', 'People': '구성원', 'Publications': '논문·특허', 'Projects': '과제', 'Gallery': '갤러리', 'News': '소식', 'Contact': '문의',
   'Professor': '지도교수', 'Lab members': '연구원·학생', 'Alumni': '졸업생', 'Menu': '메뉴', 'Close': '닫기', 'Skip to content': '본문으로 바로가기', 'WEE Lab home': 'WEE Lab 첫 화면',
   'WEE Lab | Water Environment & Energy research group, PKNU': 'WEE Lab | 국립부경대학교 물환경·에너지 연구실',
-  'WEE Lab (Water Environment & Energy research group) at Pukyong National University. Desalination and water treatment, environmental AI and energy harvesting.': '국립부경대학교 물환경·에너지 연구실(WEE Lab). 해수담수화와 수처리, 환경 AI, 에너지 추출, 탄소포집을 연구합니다.',
+  'WEE Lab (Water Environment & Energy research group) at Pukyong National University. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.': '국립부경대학교 물환경·에너지 연구실(WEE Lab). 해수담수화와 수처리, 환경 AI, 에너지 추출, 탄소포집을 연구합니다.',
   'Water Environment & Energy research group': '물환경·에너지 연구실', 'Pukyong National University': '국립부경대학교',
 
   // 첫 화면
@@ -83,7 +83,10 @@ const KO = {
   'Capacitive deionization': '축전식 탈염', 'Clean water': '깨끗한 물', 'Stored electricity': '저장된 전기',
 
   // 구성원
-  'Education': '학력', 'Experiences': '경력', 'Research interests': '관심 연구', 'Researchers': '연구원', 'Student members': '학생', 'Current position': '현재 소속', 'Research field': '연구 분야', 'Tel': '전화', 'Email': '이메일',
+  'Education': '학력', 'Education and experience': '학력·경력', 'Filter news': '소식 구분',
+  'Assessing how much carbon can be captured from water / Effects of dissolved substances on capture': '물에서 포집할 수 있는 탄소 잠재량 평가 / 용존 물질이 포집에 미치는 영향',
+  'CFD simulation of solar evaporation / AI-assisted evaporator design': '태양광 증발의 CFD 해석 / AI 기반 증발기 설계',
+  'Experiences': '경력', 'Research interests': '관심 연구', 'Researchers': '연구원', 'Student members': '학생', 'Current position': '현재 소속', 'Research field': '연구 분야', 'Tel': '전화', 'Email': '이메일',
   'Sanghun Park, Ph.D.': '박상훈', 'Daeun Yun, Ph.D.': '윤다은 박사', 'Soomin Kwon': '권수민', 'Huisang Park': '박희상', 'Boogyu Hwang': '황부규', 'Eunseo Lee': '이은서', 'Sunghoo Heo': '허성후', 'Soohyun Ahn': '안수현', 'Jiho Jeong, Ph.D.': '정지호 박사', 'Joohui Jin, M.S.': '진주희 석사', 'Youngjo Jo, B.S.': '조영조 학사',
   'Assistant Professor': '조교수', 'Postdoctoral Fellow': '박사후연구원', 'Postdoctoral fellow': '박사후연구원', 'M.S. course': '석사과정', 'B.S. course': '학사과정',
   'Division of Earth Environmental System Science (Major in Environmental Engineering)': '지구환경시스템과학부 (환경공학전공)', 'Pukyong National University, Busan 48513, Republic of Korea': '국립부경대학교 (부산광역시 48513)',

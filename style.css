@@ -107,8 +107,8 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .face::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
 .prof{display:flex;gap:28px 48px;align-items:center;margin-bottom:44px}
 .prof .face{width:240px}.prof h3{font-size:28px}.prof p+p{margin-top:10px}.prof .key{font-size:18px}
-.person{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px 48px;padding:12px 0 52px;align-items:start}
-.who{text-align:center}.who .face{margin:0 auto 16px}.who h3{font-size:22px}
+.person{display:grid;grid-template-columns:132px 240px minmax(0,1fr);gap:0 32px;padding:26px 0;border-top:1px solid var(--line);align-items:center}.person .face{width:132px;font-size:28px}
+.who h3{font-size:22px}.who p{margin-top:4px}.who .soft{display:block}.more-info>ul{display:grid;gap:10px}.more-info details{border:0;margin-top:6px;padding:0}.more-info summary{padding:8px 0;font-weight:700;width:max-content}
 .person .row{grid-template-columns:180px minmax(0,1fr)}
 .alumni li{display:grid;grid-template-columns:120px 1.2fr 1fr 1.3fr;gap:28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
 .alumni .face{width:120px;font-size:26px}
@@ -178,14 +178,15 @@ footer b{color:var(--navy)}footer div{max-width:32em}
   .drop>button{display:none}.drop>div,.drop.open>div{display:block;position:static;border:0;padding:0;box-shadow:none}.drop>div a{padding:12px 0}
   nav a{font-size:19px;padding:12px 0}nav a[aria-current]{box-shadow:none;text-decoration:underline}
   .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .person{grid-template-columns:180px minmax(0,1fr);gap:24px 32px}.who .face{width:160px}.person .row{grid-template-columns:minmax(0,1fr)}
+  .person{grid-template-columns:112px minmax(0,1fr);gap:4px 24px}.person .face{width:112px;grid-row:1/3}.who{align-self:end}.person .row{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:720px){
   header{min-height:72px}.logo img{height:44px}
-  .areas,.topic,.row,.person,.year{grid-template-columns:minmax(0,1fr)}
+  .areas,.topic,.row,.year{grid-template-columns:minmax(0,1fr)}
   .areas{gap:4px}.topic{gap:18px}
   .prof{flex-direction:column;text-align:center}.prof .face{width:200px}
-  .person .face{width:180px}
+  .person{grid-template-columns:84px minmax(0,1fr);gap:14px 18px}.person .face{width:84px;grid-row:auto}.who{align-self:center}.more-info{grid-column:1/-1}
+  .news{grid-auto-rows:auto}.news li{min-height:0}
   .year{gap:4px}.year h2{position:static}
   .when{flex-basis:100%}
   .alumni li{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.alumni li>*{grid-column:2}.alumni li>.face{grid-column:1;grid-row:1/4;align-self:start;width:84px;font-size:20px}
@@ -203,3 +204,6 @@ footer b{color:var(--navy)}footer div{max-width:32em}
 @media(max-width:720px){.focus{padding:20px 16px}.focus ul{grid-template-columns:minmax(0,1fr);gap:10px}.focus a{padding:16px}.focus b{margin-bottom:6px}.focus p{margin-top:4px}}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:28px}.why h3{color:var(--c);font-size:19px;margin-bottom:8px}.why p{line-height:1.7}.why .src{font-size:14px;color:var(--soft);margin-top:8px}
 @media(max-width:720px){.why{grid-template-columns:minmax(0,1fr)}}
+.filter{flex-wrap:wrap}.filter button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#ecf2f8;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}.filter button:hover{background:#dbe7f3}.filter button[aria-pressed=true]{background:var(--navy);color:#fff}
+@media(max-width:720px){.filter{gap:8px}.filter button{padding:0 13px}}
+.person:has(details[open]){align-items:start}.person:has(details[open]) .who{align-self:start}
