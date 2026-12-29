@@ -1,7 +1,7 @@
 // 논문 목록. 새 논문은 맨 위에 한 줄 추가하면 됩니다.
 // 연도 | 제목 | 저자 | 학술지 | 권(호), 쪽 | 비고(없으면 비움) | 링크 | 부임 전이면 before
 // 저자 이름 뒤의 '(작은따옴표)는 현재 홈페이지 표기를 그대로 옮긴 것입니다.
-const PUBLICATIONS_UPDATED = '2026/08/20'; // 논문을 추가하면 이 날짜도 바꿔 주세요.
+const PUBLICATIONS_UPDATED = '2026/12/31'; // 논문을 추가하면 이 날짜도 바꿔 주세요.
 const SD = 'https://www.sciencedirect.com/science/article/';
 const PUBLICATIONS = String.raw`
 2026|A trend-aware machine learning framework for robust prediction of MCDI performance under data instability|Soomin Kwon, Jiho Jeong, Sanghun Park'|Desalination|639, 120561|IF 9.9, JCR Top 3% (4/132)|pii/S0011916426007174|
