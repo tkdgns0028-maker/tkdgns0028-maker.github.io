@@ -30,6 +30,15 @@
     row('Research interests', p.interests?.map(([k, x]) => `<li><span><b>${esc(k)}</b> – ${esc(x)}</span></li>`));
   const person = m => `<article class="person"><div class="who">${face(m)}<h3>${esc(m.name)}</h3><p class="key">${esc(m.role)}</p><p class="soft">Joined in ${m.joined}</p></div><div>${bio(m)}</div></article>`;
 
+  // 연구 분야의 작은 그림
+  const AREA = {
+    water: '<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+    ai: '<circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.8 8.2l3.2 2.4M6.8 15.8l3.2-2.4M14 10.6l3.2-2.4M14 13.4l3.2 2.4"/>',
+    energy: '<path d="M13 2.5 5.5 13.5H11L10 21.5l8-11.5h-5.6z"/>',
+    carbon: '<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.8 9.6 4.5 4.5 0 0 0 7 18.5z"/><path d="M12 9.5v5.5M9.8 13l2.2 2.2 2.2-2.2"/>',
+  };
+  const areaIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${AREA[id] || ''}</svg>`;
+
   const V = {
     home: () => `
       <section class="hero"><h1>Clean water for nature</h1><p>We link water treatment, energy, carbon capture and AI into one system for a clean water environment. With us, since 2023 at PKNU.</p></section>
@@ -38,8 +47,8 @@
       <section class="band"><div class="top"><h2>Recent papers</h2><a class="more" href="#publications">See all publications</a></div><ul class="pubs">${PUBLICATIONS.slice(0, 4).map(pub).join('')}</ul></section>
       <section class="band"><div class="top"><h2>News</h2><a class="more" href="#news">See all news</a></div>${news(NEWS.filter(n => n.type !== '논문').slice(0, 3))}</section>
       <section class="band"><div class="top"><h2>Life at the lab</h2><a class="more" href="#gallery">See all photos</a></div><ul class="photos">${GALLERY.filter(g => g.big).slice(0, 2).map(shot).join('')}</ul></section>`,
-    research: () => head('Research') + `<div class="jump">${RESEARCH.map(r => `<a href="#${r.id}">${esc(r.name)}</a>`).join('')}</div>` +
-      RESEARCH.map(r => `<section class="band" id="${r.id}"><h2>${esc(r.name)}</h2><p class="lead">${esc(r.line)}</p>${r.topics.map(x => `<article class="topic"><div class="anim"><canvas data-scene="${x.scene}" role="img" aria-label="Animation: ${esc(x.name)}"></canvas>${SCENES[x.scene].steps ? `<ol>${SCENES[x.scene].steps.map(i => `<li>${esc(i)}</li>`).join('')}</ol>` : ''}</div><div><h3>${esc(x.name)}</h3><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></article>`).join('')}
+    research: () => head('Research') + `<div class="jump" role="navigation" aria-label="Research areas">${RESEARCH.map(r => `<a href="#${r.id}" data-area="${r.id}">${areaIcon(r.id)}<span>${esc(r.name)}</span></a>`).join('')}</div>` +
+      RESEARCH.map(r => `<section class="band area" id="${r.id}" data-area="${r.id}"><div class="area-head">${areaIcon(r.id)}<div><h2>${esc(r.name)}</h2><p>${esc(r.line)}</p></div></div>${r.topics.map(x => `<article class="topic"><div class="anim"><canvas data-scene="${x.scene}" role="img" aria-label="Animation: ${esc(x.name)}"></canvas>${SCENES[x.scene].steps ? `<ol>${SCENES[x.scene].steps.map(i => `<li>${esc(i)}</li>`).join('')}</ol>` : ''}</div><div><h3>${esc(x.name)}</h3><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></article>`).join('')}
         ${r.img ? `<details><summary>See the detailed figures</summary><figure style="aspect-ratio:${r.ratio}"><button data-photo="${r.img}" data-text="${esc(r.name)}" aria-label="Enlarge figure">${pic(r.img, r.name)}</button></figure></details>` : ''}
         ${r.papers.length ? `<h3 class="sub">Related papers</h3><ul class="pubs">${r.papers.map(k => PUBLICATIONS.find(p => p.title.startsWith(k))).filter(Boolean).map(pub).join('')}</ul>` : ''}</section>`).join(''),
     professor: () => head('Professor') + `
@@ -76,6 +85,12 @@
     $('#main').innerHTML = V[view]();
     document.querySelectorAll('main img').forEach(i => i.addEventListener('error', () => (i.closest('figure') || i).remove()));
     document.querySelectorAll('[data-scene]').forEach(c => stops.push(startScene(c, c.dataset.scene, c.nextElementSibling)));
+    if (view === 'research') {
+      // 고른 분야만 보여 줍니다.
+      const on = sub ? h : RESEARCH[0].id;
+      document.querySelectorAll('.area').forEach(s => { s.hidden = s.id !== on; });
+      document.querySelectorAll('.jump a').forEach(t => { if (t.dataset.area === on) t.setAttribute('aria-current', 'true'); });
+    }
     if (view === 'home') {
       // 각 분야를 5초씩 차례로 강조하고, 마우스를 올리거나 선택하면 그 분야를 보여 줍니다.
       const l = [...document.querySelectorAll('.areas a')], t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let pick = -1, was;
@@ -87,7 +102,7 @@
       $('#q').addEventListener('input', e => { q = e.target.value; list(); });
       $('#since').addEventListener('change', e => { since = e.target.checked; list(); });
     }
-    if (focus) { sub ? $('#' + h).scrollIntoView() : scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
+    if (focus) { if (sub) { const y = $('.jump').getBoundingClientRect().top; if (y < 84 || y > innerHeight * .6) $('.jump').scrollIntoView(); } else scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
   }
   $('#foot').innerHTML = `<div><b>WEE Lab</b><br>Water Environment &amp; Energy research group<br>Pukyong National University</div><div>${esc(LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>`;
   const logo = new Image(); logo.alt = 'WEE Lab, Water Environment & Energy research group'; logo.onerror = () => logo.replaceWith('WEE Lab'); logo.src = 'img/logo.png'; $('#logo').append(logo);
