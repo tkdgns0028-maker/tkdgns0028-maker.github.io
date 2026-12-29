@@ -11,7 +11,15 @@
   const shot = g => `<li${g.big ? ' class="big"' : ''}><button data-photo="${esc(g.img)}" data-text="${esc(g.text)}"><div class="shot">${pic(g.img, '')}</div><span>${esc(g.text)}</span></button></li>`;
   const authors = a => a.split(', ').map(n => LAB_AUTHORS.includes(n.replace(/'$/, '')) ? `<u>${esc(n)}</u>` : esc(n)).join(', ');
   const pub = p => `<li><a href="${esc(p.url)}">${esc(p.title)}</a><p>${authors(p.authors)}</p><p><i>${esc(p.journal)}</i> ${esc(p.vol)} (${p.year})${p.note ? ` <strong>${esc(p.note)}</strong>` : ''}</p></li>`;
-  const news = l => `<ul class="news">${l.map(n => `<li><b>${n.date}</b><span>${esc(n.text)}</span></li>`).join('')}</ul>`;
+  // 소식 구분 표시: 이름 앞의 작은 그림
+  const ICON = {
+    '학회': '<rect x="2" y="2.5" width="12" height="8" rx="1"/><path d="M8 10.5v3M5 13.5h6"/>',
+    '논문': '<path d="M3.5 1.5h6l3 3v10h-9zM5.8 7.5h4.4M5.8 10.5h4.4"/>',
+    '연구실': '<path d="M6 1.5h4M6.8 1.5v4.6L3 13a1 1 0 0 0 .9 1.5h8.2A1 1 0 0 0 13 13L9.2 6.1V1.5M4.8 10.5h6.4"/>',
+    'MT': '<path d="M1.5 13.5 6.5 4l3.2 6M8.2 7.2 10 5l4.5 8.5z"/>',
+  };
+  const tag = t => `<b class="tag" data-type="${esc(t)}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[t] || ''}</svg>${esc(t)}</b>`;
+  const news = l => `<ul class="news" lang="ko">${l.map(n => `<li><span class="date">${esc(n.date)}</span>${tag(n.type)}<div><h3>${esc(n.title)}${n.place ? ` <span class="at">at ${esc(n.place)}</span>` : ''}${n.first ? ` <span class="at">제1저자 ${esc(n.first)}</span>` : ''}</h3>${n.note ? `<p>${esc(n.note)}</p>` : ''}${n.people?.length ? `<p class="soft"><b>참여 학생</b> ${n.people.map(esc).join(', ')}</p>` : ''}</div></li>`).join('')}</ul>`;
   const head = (h, p = '') => `<div class="page"><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
 
   // 구성원 소개: 왼쪽 제목, 오른쪽 목록, 사이에 구분선
