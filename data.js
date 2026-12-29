@@ -12,6 +12,7 @@ const LAB = {
   mascot: 'https://www.instagram.com/jjoggolog/',
 };
 
+// topics의 focus: 지금 집중하는 주제에만 적는 한 줄 설명. 적으면 Research 맨 위 Current focus에 나오고 표시가 붙습니다.
 const RESEARCH = [
   { id: 'water', name: 'Water treatment', img: 'research-water.jpg', ratio: '1920/2212',
     line: 'Making seawater and source water clean with less energy.',
@@ -19,10 +20,10 @@ const RESEARCH = [
       { name: 'Desalination', scene: 'desalination', items: [
         'Seawater desalination based on membrane filtration (RO, NF, etc.)',
         'Developing a low-energy desalination system (SWB-NF hybrid process)'] },
-      { name: 'Photothermal desalination', scene: 'photothermal', items: [
+      { name: 'Photothermal desalination', scene: 'photothermal', focus: 'Solar evaporation of seawater, resolved by CFD simulation', items: [
         'Computational fluid dynamics (CFD) of solar evaporation: coupled heat transfer, water supply and vapor flow',
         'Comparing evaporator designs and operating conditions by simulation'] },
-      { name: 'AI-assisted evaporator design', scene: 'cfdai', items: [
+      { name: 'AI-assisted evaporator design', scene: 'cfdai', focus: 'CFD results turned into fast AI predictions for better designs', items: [
         'AI surrogate models trained on CFD results to predict evaporator performance quickly',
         'Using the trained models to search for better designs'] },
       { name: 'Electrochemical water treatment', scene: 'electrochemical', items: [
@@ -58,10 +59,10 @@ const RESEARCH = [
   { id: 'carbon', name: 'Carbon capture', img: '',
     line: 'Capturing the carbon dissolved in rivers and other waters.',
     topics: [
-      { name: 'Electrochemical carbon capture', scene: 'phswing', items: [
+      { name: 'Electrochemical carbon capture', scene: 'phswing', focus: 'Dissolved carbon turned into CO₂ gas or solid CaCO₃', items: [
         'Turning dissolved inorganic carbon (DIC) into CO₂ gas or solid CaCO₃ by an electrochemical pH swing',
         'Linking water quality to capture capacity and energy use'] },
-      { name: 'Carbon reduction potential mapping', scene: 'carbonmap', items: [
+      { name: 'Carbon reduction potential mapping', scene: 'carbonmap', focus: 'Finding where capture gives a net carbon reduction', items: [
         'Surveying DIC and water quality along rivers through the seasons',
         'Mapping where capture gives a net carbon reduction after the electricity it uses'] }],
     papers: [] },
