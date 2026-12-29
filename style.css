@@ -207,3 +207,4 @@ footer b{color:var(--navy)}footer div{max-width:32em}
 .filter{flex-wrap:wrap}.filter button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#ecf2f8;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}.filter button:hover{background:#dbe7f3}.filter button[aria-pressed=true]{background:var(--navy);color:#fff}
 @media(max-width:720px){.filter{gap:8px}.filter button{padding:0 13px}}
 .person:has(details[open]){align-items:start}.person:has(details[open]) .who{align-self:start}
+#foot .ga{flex-basis:100%;font-size:14px}

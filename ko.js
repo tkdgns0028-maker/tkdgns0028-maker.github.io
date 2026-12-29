@@ -83,6 +83,7 @@ const KO = {
   'Capacitive deionization': '축전식 탈염', 'Clean water': '깨끗한 물', 'Stored electricity': '저장된 전기',
 
   // 구성원
+  'This site uses Google Analytics cookies to count visits.': '방문 통계를 위해 구글 애널리틱스(쿠키)를 사용합니다.',
   'Education': '학력', 'Education and experience': '학력·경력', 'Filter news': '소식 구분',
   'Assessing how much carbon can be captured from water / Effects of dissolved substances on capture': '물에서 포집할 수 있는 탄소 잠재량 평가 / 용존 물질이 포집에 미치는 영향',
   'CFD simulation of solar evaporation / AI-assisted evaporator design': '태양광 증발의 CFD 해석 / AI 기반 증발기 설계',
