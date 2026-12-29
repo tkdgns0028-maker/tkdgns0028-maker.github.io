@@ -50,8 +50,8 @@
       <section class="band"><div class="top"><h2>Recent papers</h2><a class="more" href="#publications">See all publications</a></div><ul class="pubs">${PUBLICATIONS.slice(0, 4).map(pub).join('')}</ul></section>
       <section class="band"><div class="top"><h2>News</h2><a class="more" href="#news">See all news</a></div>${news(NEWS.filter(n => n.type !== '논문').slice(0, 3))}</section>
       <section class="band"><div class="top"><h2>Life at the lab</h2><a class="more" href="#gallery">See all photos</a></div><ul class="photos">${GALLERY.filter(g => g.big).slice(0, 2).map(shot).join('')}</ul></section>`,
-    research: () => head('Research') + `<div class="jump" role="navigation" aria-label="Research areas">${RESEARCH.map(r => `<a href="#${r.id}" data-area="${r.id}">${areaIcon(r.id)}<span>${esc(r.name)}</span></a>`).join('')}</div>` +
-      RESEARCH.map(r => `<section class="band area" id="${r.id}" data-area="${r.id}"><div class="area-head">${areaIcon(r.id)}<div><h2>${esc(r.name)}</h2><p>${esc(r.line)}</p></div></div>${r.topics.map(x => `<article class="topic"><div class="anim"><canvas data-scene="${x.scene}" role="img" aria-label="Animation: ${esc(x.name)}"></canvas>${SCENES[x.scene].steps ? `<ol>${SCENES[x.scene].steps.map(i => `<li>${esc(i)}</li>`).join('')}</ol>` : ''}</div><div><h3>${esc(x.name)}</h3><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></article>`).join('')}
+    research: () => head('Research') + `<section class="focus"><h2>Current focus</h2><ul>${RESEARCH.flatMap(r => r.topics.filter(x => x.focus).map(x => `<li><a href="#${x.scene}" data-area="${r.id}"><b>${areaIcon(r.id)}${esc(r.name)}</b><h3>${esc(x.name)}</h3><p>${esc(x.focus)}</p></a></li>`)).join('')}</ul></section>` + `<div class="jump" role="navigation" aria-label="Research areas">${RESEARCH.map(r => `<a href="#${r.id}" data-area="${r.id}">${areaIcon(r.id)}<span>${esc(r.name)}</span></a>`).join('')}</div>` +
+      RESEARCH.map(r => `<section class="band area" id="${r.id}" data-area="${r.id}"><div class="area-head">${areaIcon(r.id)}<div><h2>${esc(r.name)}</h2><p>${esc(r.line)}</p></div></div>${[...r.topics].sort((a, b) => !!b.focus - !!a.focus).map(x => `<article class="topic${x.focus ? ' on' : ''}" id="${x.scene}"><div class="anim"><canvas data-scene="${x.scene}" role="img" aria-label="Animation: ${esc(x.name)}"></canvas>${SCENES[x.scene].steps ? `<ol>${SCENES[x.scene].steps.map(i => `<li>${esc(i)}</li>`).join('')}</ol>` : ''}</div><div>${x.focus ? '<b class="badge">Current focus</b>' : ''}<h3>${esc(x.name)}</h3><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></article>`).join('')}
         ${r.img ? `<details><summary>See the detailed figures</summary><figure style="aspect-ratio:${r.ratio}"><button data-photo="${r.img}" data-text="${esc(r.name)}" aria-label="Enlarge figure">${pic(r.img, r.name)}</button></figure></details>` : ''}
         ${r.papers.length ? `<h3 class="sub">Related papers</h3><ul class="pubs">${r.papers.map(k => PUBLICATIONS.find(p => p.title.startsWith(k))).filter(Boolean).map(pub).join('')}</ul>` : ''}</section>`).join(''),
     professor: () => head('Professor') + `
@@ -84,7 +84,7 @@
     $('#list').innerHTML = l.length ? [...new Set(l.map(p => p.year))].map(y => `<section class="year"><h2>${y}</h2><ul class="pubs">${l.filter(p => p.year === y).map(pub).join('')}</ul></section>`).join('') : '<p>No papers match. Try a shorter search.</p>';
   }
   function render(focus) {
-    const raw = location.hash.slice(1), h = raw === 'people' ? 'professor' : raw, sub = RESEARCH.some(r => r.id === h), view = sub ? 'research' : V[h] ? h : 'home';
+    const raw = location.hash.slice(1), topicArea = RESEARCH.find(r => r.topics.some(x => x.scene === raw)), h = topicArea ? topicArea.id : raw === 'people' ? 'professor' : raw, sub = RESEARCH.some(r => r.id === h), view = sub ? 'research' : V[h] ? h : 'home';
     if (h === 'main') return;
     stops.forEach(f => f()); stops = [];
     $('#nav').innerHTML = NAV.map(n => n === 'People' ? `<div class="drop"><button aria-expanded="false"${PEOPLE.some(p => p[0] === view) ? ' class="on"' : ''}>People</button><div>${PEOPLE.map(([id, t]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></div>` : `<a href="#${n.toLowerCase()}"${n.toLowerCase() === (view === 'patents' ? 'publications' : view) ? ' aria-current="page"' : ''}>${n}</a>`).join('');
@@ -109,7 +109,7 @@
       $('#q').addEventListener('input', e => { q = e.target.value; list(); });
       $('#since').addEventListener('change', e => { since = e.target.checked; list(); });
     }
-    if (focus) { if (sub) { const y = $('.jump').getBoundingClientRect().top; if (y < 84 || y > innerHeight * .6) $('.jump').scrollIntoView(); } else scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
+    if (focus) { if (topicArea) $('#' + raw).scrollIntoView(); else if (sub) { const y = $('.jump').getBoundingClientRect().top; if (y < 84 || y > innerHeight * .6) $('.jump').scrollIntoView(); } else scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
   }
   $('#foot').innerHTML = `<div><b>WEE Lab</b><br>Water Environment &amp; Energy research group<br>Pukyong National University</div><div>${esc(LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>`;
   const logo = new Image(); logo.alt = 'WEE Lab, Water Environment & Energy research group'; logo.onerror = () => logo.replaceWith('WEE Lab'); logo.src = 'img/logo.png'; $('#logo').append(logo);
