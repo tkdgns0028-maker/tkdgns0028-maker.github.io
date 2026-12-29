@@ -157,9 +157,15 @@ const NEWS = [
   { type: '논문', date: '2026.10', title: 'Water Research 논문 게재', first: '정지호', note: 'A Physically Interpretable Transfer Learning Framework for Improved Generalization of Data-driven Groundwater Level Prediction' },
   { type: '교류', date: '2026.09.28', title: 'Georgia Tech 김한웅 박사, 연구실 방문', note: '연구 교류: 전기화학적 탄소 포집' },
   { type: '학회', date: '2026.09.06', title: 'ISPT 2026 참가', place: 'Sitges, Spain', people: ['권수민', '박희상', '황부규', '이은서', '조영조', '허성후'] },
+  { type: '연구실', date: '2026.07', title: '학부 인턴 Soohyun Ahn 합류' },
   { type: '연구실', date: '2026.05', title: '윤다은 박사 박사후연구원 합류' },
   { type: '학회', date: '2025.11.16', title: 'DESAL 2025 참가', place: 'Florida, USA', people: ['박희상', '권수민', '황부규', '조영조', '이은서'] },
+  { type: '연구실', date: '2025.07', title: '학부 인턴 허성후 합류' },
+  { type: '연구실', date: '2025.01', title: '학부 인턴 이은서, 조영조 합류' },
   { type: '학회', date: '2024.10.06', title: 'PRiME 2024 참가', place: 'Honolulu, Hawaii, USA', people: ['진주희', '권수민', '박희상', '황부규'] },
+  { type: '연구실', date: '2024.01', title: '학부 인턴 황부규 합류' },
+  { type: '연구실', date: '2023.12', title: '학부 인턴 박희상 합류' },
+  { type: '연구실', date: '2023.08', title: '학부 인턴 권수민 합류' },
 ];
 // 순서대로 나옵니다. big: true면 크게 나옵니다.
 const GALLERY = [
