@@ -39,6 +39,9 @@
   };
   const areaIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${AREA[id] || ''}</svg>`;
 
+  // Publications 안의 논문/특허 메뉴
+  const pubTabs = on => `<div class="subtabs" role="navigation" aria-label="Publication types">${[['publications', 'Journal articles', PUBLICATIONS.length], ['patents', 'Patents', PATENTS.length]].map(([id, t, n]) => `<a href="#${id}"${id === on ? ' aria-current="page"' : ''}>${t} <span>${n}</span></a>`).join('')}</div>`;
+
   const V = {
     home: () => `
       <section class="hero"><h1>Clean water for nature</h1><p>We link water treatment, energy, carbon capture and AI into one system for a clean water environment. With us, since 2023 at PKNU.</p></section>
@@ -58,8 +61,10 @@
       <section class="band"><h2>Student members</h2>${STUDENTS.map(person).join('')}</section>`,
     alumni: () => head('Alumni') + `
       <section class="band"><ul class="alumni">${ALUMNI.map(a => `<li>${face(a)}<div><h3>${esc(a.name)}</h3><p class="soft">${esc(a.period)}</p></div><p><b>Current position</b><br>${esc(a.now)}</p><p><b>Research field</b><br>${esc(a.field)}</p></li>`).join('')}</ul></section>`,
-    publications: () => head('Publications') + `
+    publications: () => head('Publications') + pubTabs('publications') + `
       <section class="band"><ul class="notes"><li>Journal articles (SCIE)</li><li>Underlined authors are WEE Lab members</li><li>Last updated: ${PUBLICATIONS_UPDATED}</li></ul><div class="tools"><input type="search" id="q" aria-label="Search publications" placeholder="Search title, author or journal"><label><input type="checkbox" id="since">Only since joining PKNU</label><span class="soft" id="count" aria-live="polite"></span></div><div id="list"></div></section>`,
+    patents: () => head('Publications') + pubTabs('patents') + `
+      <section class="band"><ul class="notes"><li>Registered patents, Republic of Korea</li><li>Prof. Sanghun Park is an inventor on each patent</li></ul><ul class="patents" lang="ko">${PATENTS.map(p => `<li><span class="date">${esc(p.date)}</span><div><h3>${esc(p.title)}</h3><p class="soft">등록번호 ${esc(p.no)}, 출원인 ${esc(p.by)}</p></div></li>`).join('')}</ul></section>`,
     projects: () => {
       const a = Date.UTC(2023, 0, 1), b = Date.UTC(2031, 0, 1), x = d => (Date.parse(d) - a) / (b - a) * 100, now = (Date.now() - a) / (b - a) * 100;
       return head('Projects') + `<section class="band" lang="ko"><div class="axis">${[2023, 2025, 2027, 2029].map(y => `<span style="left:${x(y + '-01-01')}%">${y}</span>`).join('')}</div><ul class="gantt">${PROJECTS.map(p => { const done = Date.parse(p.to) < Date.now(); return `<li><h3>${esc(p.title)}</h3><p>${esc(p.funder)}, <b class="key">${esc(p.role)}</b></p><p class="soft">${p.from.replaceAll('-', '.')} – ${p.to.replaceAll('-', '.')}${done ? ', 종료' : ''}</p><div class="track"><b${done ? ' class="done"' : ''} style="left:${x(p.from)}%;width:${x(p.to) - x(p.from)}%"></b>${now < 100 ? `<s style="left:${now}%"></s>` : ''}</div></li>`; }).join('')}</ul><p class="soft">하늘색 선은 오늘 날짜입니다.</p></section>`;
@@ -82,7 +87,7 @@
     const raw = location.hash.slice(1), h = raw === 'people' ? 'professor' : raw, sub = RESEARCH.some(r => r.id === h), view = sub ? 'research' : V[h] ? h : 'home';
     if (h === 'main') return;
     stops.forEach(f => f()); stops = [];
-    $('#nav').innerHTML = NAV.map(n => n === 'People' ? `<div class="drop"><button aria-expanded="false"${PEOPLE.some(p => p[0] === view) ? ' class="on"' : ''}>People</button><div>${PEOPLE.map(([id, t]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></div>` : `<a href="#${n.toLowerCase()}"${n.toLowerCase() === view ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+    $('#nav').innerHTML = NAV.map(n => n === 'People' ? `<div class="drop"><button aria-expanded="false"${PEOPLE.some(p => p[0] === view) ? ' class="on"' : ''}>People</button><div>${PEOPLE.map(([id, t]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></div>` : `<a href="#${n.toLowerCase()}"${n.toLowerCase() === (view === 'patents' ? 'publications' : view) ? ' aria-current="page"' : ''}>${n}</a>`).join('');
     $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false);
     $('#main').innerHTML = V[view]();
     document.querySelectorAll('main img').forEach(i => i.addEventListener('error', () => (i.closest('figure') || i).remove()));
