@@ -88,15 +88,16 @@
     $('#count').textContent = isKo ? `${l.length}편` : l.length === 1 ? '1 paper' : `${l.length} papers`;
     $('#list').innerHTML = l.length ? [...new Set(l.map(p => p.year))].map(y => `<section class="year"><h2>${y}</h2><ul class="pubs">${l.filter(p => p.year === y).map(pub).join('')}</ul></section>`).join('') : `<p>${tr('No papers match. Try a shorter search.')}</p>`;
   }
-  // 방문 통계(구글 애널리틱스). # 뒤의 화면 이름을 주소처럼 바꿔 화면별로 집계합니다.
-  // 첫 화면은 config가 자동으로 보내는 신호로, 그다음 화면은 page_view로 한 번씩만 셉니다.
-  let seen = '';
-  const visit = v => {
-    if (!LAB.ga || v === seen) return;
-    const first = !seen, at = { page_title: v, page_location: location.origin + '/' + (isKo ? 'ko/' : 'en/') + v + location.search }; seen = v;
-    if (!first) return gtag('event', 'page_view', at);
+  // 화면마다 브라우저 제목을 바꾸고, 방문 통계(구글 애널리틱스)는 그 제목으로 화면을 구분합니다.
+  // 처음 연 화면은 구글 코드가 스스로 한 번 세므로, 그다음 화면부터 page_view를 보냅니다.
+  const siteTitle = document.title; let seen = '';
+  const visit = (view, name) => {
+    document.title = view === 'home' ? siteTitle : `${name} | WEE Lab`;
+    if (!LAB.ga || view === seen) return;
+    const first = !seen; seen = view;
+    if (!first) return gtag('event', 'page_view', { page_title: document.title });
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date()); gtag('config', LAB.ga, { ...at, allow_google_signals: false, allow_ad_personalization_signals: false });
+    gtag('js', new Date()); gtag('config', LAB.ga);
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + LAB.ga; document.head.append(s);
   };
   function render(focus) {
@@ -106,7 +107,7 @@
     $('#nav').innerHTML = NAV.map(n => n === 'People' ? `<div class="drop"><button aria-expanded="false"${PEOPLE.some(p => p[0] === view) ? ' class="on"' : ''}>${tr('People')}</button><div>${PEOPLE.map(([id, t]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${tr(t)}</a>`).join('')}</div></div>` : `<a href="#${n.toLowerCase()}"${n.toLowerCase() === (view === 'patents' ? 'publications' : view) ? ' aria-current="page"' : ''}>${tr(n)}</a>`).join('');
     const l = $('#lang'); l.textContent = isKo ? 'English' : '한국어'; l.lang = isKo ? 'en' : 'ko'; l.href = `${location.pathname}${isKo ? '?lang=en' : '?lang=ko'}${location.hash}`;
     $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false);
-    $('#main').innerHTML = V[view](); visit(sub ? 'research/' + h : view);
+    $('#main').innerHTML = V[view](); visit(sub ? h : view, sub ? RESEARCH.find(r => r.id === h).name : view === 'patents' ? tr('Patents') : $('h1').textContent);
     document.querySelectorAll('main img').forEach(i => i.addEventListener('error', () => (i.closest('figure') || i).remove()));
     document.querySelectorAll('[data-scene]').forEach(c => stops.push(startScene(c, c.dataset.scene, c.nextElementSibling)));
     if (view === 'research') {
