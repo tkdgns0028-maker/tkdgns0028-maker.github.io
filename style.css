@@ -60,7 +60,18 @@ nav a[aria-current]{color:var(--navy);box-shadow:inset 0 -3px var(--blue)}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:20px;flex-wrap:wrap}
 
 /* 연구 주제: 왼쪽 애니메이션, 오른쪽 설명 */
-.jump{padding:20px var(--pad) 0;display:flex;flex-wrap:wrap;gap:4px 28px}.jump a{color:var(--navy);padding:8px 0}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px;padding:12px var(--pad) 0}
+/* 분야별 색: --c는 진한 색, --t는 옅은 배경 */
+[data-area=water]{--c:#22336b;--t:#ebedf2}[data-area=ai]{--c:#2a72b5;--t:#ecf2f8}[data-area=energy]{--c:#0d7377;--t:#e9f2f3}[data-area=carbon]{--c:#5b6b8c;--t:#f0f2f5}
+.jump a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:8px 12px;border-radius:12px 12px 0 0;border:2px solid transparent;border-bottom:0;background:var(--t);color:var(--c);font-weight:700;font-size:17px;line-height:1.25;text-decoration:none;transition:background .2s,color .2s}
+.jump a:hover{border-color:var(--c)}.jump a[aria-current]{background:var(--c);color:#fff}
+.jump svg,.area-head svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.jump svg{width:26px;height:26px}
+.area{background:var(--t);border-top:4px solid var(--c);scroll-margin-top:92px}.area[hidden]{display:none}
+.area-head{display:flex;align-items:center;gap:20px;color:var(--c);margin-bottom:28px}.area-head svg{width:64px;height:64px;padding:13px;border-radius:16px;background:var(--c);color:#fff}
+.area-head h2{color:var(--c)}.area-head p{color:var(--ink);font-size:18px;margin-top:4px}
+.area .topic{background:#fff;border:0;border-radius:16px;padding:28px 32px;margin-top:20px}
+.area .topic h3{color:var(--c)}.area .topic ul li::before{background:var(--c)}
+.area details{border:0;margin-top:16px}.area .pubs li{border-color:color-mix(in srgb,var(--c) 22%,#fff)}
 .topic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding:32px 0;border-top:1px solid var(--line)}
 .topic canvas{display:block;width:100%}
 .topic h3{font-size:24px;margin-bottom:12px}
@@ -156,4 +167,9 @@ footer b{color:var(--navy)}footer div{max-width:32em}
   .alumni li{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.alumni li>*{grid-column:2}.alumni li>.face{grid-column:1;grid-row:1/4;align-self:start;width:84px;font-size:20px}
   .news li{grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-content:start}.news li>div{grid-column:1/-1;align-self:start}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{height:180px}
+}
+@media(max-width:720px){
+  .jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:12px}
+  .jump a{font-size:15px;min-height:52px;gap:8px;justify-content:flex-start;border-radius:10px;border:0}.jump svg{width:22px;height:22px}
+  .area .topic{padding:18px}.area-head{gap:14px}.area-head svg{width:52px;height:52px;padding:10px}.area{scroll-margin-top:150px}
 }
