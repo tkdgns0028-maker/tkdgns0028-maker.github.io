@@ -1,13 +1,32 @@
 // 논문 목록. 새 논문은 맨 위에 한 줄 추가하면 됩니다.
-// 연도 | 제목 | 저자 | 학술지 | 권(호), 쪽 | 비고(없으면 비움) | 링크 | 부임 전이면 before
+// 연도 | 제목 | 저자 | 학술지 | 권(호), 쪽 | 비고(비우면 아래 JCR 표의 IF가 표시됨) | 링크 | 부임 전이면 before
 // 저자 이름 뒤의 '(작은따옴표)는 현재 홈페이지 표기를 그대로 옮긴 것입니다.
 const PUBLICATIONS_UPDATED = '2026/12/31'; // 논문을 추가하면 이 날짜도 바꿔 주세요.
 const SD = 'https://www.sciencedirect.com/science/article/';
+// 학술지별 IF와 JCR 순위. 해마다 6월에 새 JCR이 나오면 이 표만 고치면 모든 논문에 반영됩니다.
+// 2026년 발표(2025 JIF), 2026/12/29 jcr.clarivate.com에서 확인. 순위는 JIF Percentile이 가장 높은 분야, Top %는 100 - JIF Percentile.
+// Chemosphere와 Science of the Total Environment는 2025 JIF가 N/A라서 표기하지 않습니다.
+const JCR_RELEASE = 2026;
+const JCR = {
+  'Desalination': 'IF 9.9, JCR Top 3% (4/132)', // Water Resources
+  'Water Research': 'IF 12.8, JCR Top 1% (2/132)', // Water Resources
+  'Journal of Membrane Science': 'IF 8.8, JCR Top 5% (5/96)', // Polymer Science
+  'Journal of Cleaner Production': 'IF 10.7, JCR Top 7% (27/395)', // Environmental Sciences
+  'Environmental Science & Technology': 'IF 12.2, JCR Top 5% (20/395)', // Environmental Sciences
+  'Chemical Engineering Journal': 'IF 12.5, JCR Top 4% (4/88)', // Engineering, Environmental
+  'NPJ Clean Water': 'IF 11.0, JCR Top 2% (3/132)', // Water Resources
+  'Journal of the American Water Resources Association': 'IF 3.0, JCR Top 37% (96/261)', // Geosciences, Multidisciplinary
+  'Journal of Water Process Engineering': 'IF 6.6, JCR Top 10% (13/132)', // Water Resources
+  'Journal of Power Sources': 'IF 8.4, JCR Top 15% (7/44)', // Electrochemistry
+  'Journal of Hazardous Materials': 'IF 10.6, JCR Top 7% (28/395)', // Environmental Sciences
+  'GIScience & Remote Sensing': 'IF 6.8, JCR Top 8% (6/71)', // Geography, Physical
+  'Advanced Science': 'IF 14.1, JCR Top 9% (24/251)' // Chemistry, Multidisciplinary
+};
 const PUBLICATIONS = String.raw`
-2026|A trend-aware machine learning framework for robust prediction of MCDI performance under data instability|Soomin Kwon, Jiho Jeong, Sanghun Park'|Desalination|639, 120561|IF 9.9, JCR Top 3% (4/132)|pii/S0011916426007174|
-2026|The impact of nanoplastics (NPs) on the performance of membrane capacitive deionization (MCDI) systems|Boogyu Hwang, Soomin Kwon, Sanghun Park'|Desalination|637, 120488|IF 9.9, JCR Top 3% (4/132)|pii/S0011916426006442|
-2026|Characterization of algal organic matter released by shear during ultrafiltration and its effects on reverse osmosis membrane|Joohui Jin, Huisang Park, Yunju Park, Sanghun Park'|Desalination|637, 120473|IF 9.9, JCR Top 3% (4/132)|pii/S0011916426006296|
-2026|A Physically Interpretable Transfer Learning Framework for Improved Generalization of Data-driven Groundwater Level Prediction|Jiho Jeong, Hyeongmok Lee, Subi Lee, Sinda Mbarki, Jimyung Kim, Sunghwan Moon, Eunkyo Seo, Sanghun Park', Jina Jeong'|Water Research|304, 126321|IF 12.8, JCR Top 1% (2/132)|pii/S0043135426010006|
+2026|A trend-aware machine learning framework for robust prediction of MCDI performance under data instability|Soomin Kwon, Jiho Jeong, Sanghun Park'|Desalination|639, 120561||pii/S0011916426007174|
+2026|The impact of nanoplastics (NPs) on the performance of membrane capacitive deionization (MCDI) systems|Boogyu Hwang, Soomin Kwon, Sanghun Park'|Desalination|637, 120488||pii/S0011916426006442|
+2026|Characterization of algal organic matter released by shear during ultrafiltration and its effects on reverse osmosis membrane|Joohui Jin, Huisang Park, Yunju Park, Sanghun Park'|Desalination|637, 120473||pii/S0011916426006296|
+2026|A Physically Interpretable Transfer Learning Framework for Improved Generalization of Data-driven Groundwater Level Prediction|Jiho Jeong, Hyeongmok Lee, Subi Lee, Sinda Mbarki, Jimyung Kim, Sunghwan Moon, Eunkyo Seo, Sanghun Park', Jina Jeong'|Water Research|304, 126321||pii/S0043135426010006|
 2025|Optimizing membrane cleaning strategy of industrial reverse osmosis process using long sequence time-series forecasting|Jaegyu Shim, Seunghyeon Lee, Sanghun Park, Jeongwoo Moon, Chulmin Lee, Kyung Hwa Cho'|Desalination|614, 119193||pii/S0011916425006691|
 2025|Multi-modal learning-based algae phyla identification using image and particle modalities|Do Hyuck Kwon, Min Jun Lee, Heewon Jeong, Sanghun Park', Kyung Hwa Cho'|Water Research|275, 123172||pii/S0043135425000867|
 2024|Enhancing energy and nitrogen removal efficiency through automatic split injection and innovative aeration device: A study of low C/N ratio environments|Byeongwook Choi, Tae-In Kim, Hoo Hugo Kim, Chang-Min Kim, Sanghun Park', Sungjong Lee'|Water Research|266, 122389||pii/S0043135424012880|
@@ -53,5 +72,5 @@ const PUBLICATIONS = String.raw`
 2017|Investigating the influence of organic matter composition on biofilm volumes in reverse osmosis using optical coherence tomography|Sanghun Park, Taewoo Nam, Jongkwan Park, Soyeon Kim, Yujin Ahn, Sungyun Lee, Young Mi Kim, Woonggyu Jung, Kyung Hwa Cho'|Desalination|419, 125-132||pii/S0011916417303582|before
 `.trim().split('\n').map(line => {
   const [year, title, authors, journal, vol, note, link, before] = line.split('|');
-  return { year: +year, title, authors, journal, vol, note, url: link.startsWith('http') ? link : SD + link, before: before === 'before' };
+  return { year: +year, title, authors, journal, vol, note: note || JCR[journal] || '', url: link.startsWith('http') ? link : SD + link, before: before === 'before' };
 });
