@@ -6,7 +6,7 @@ const LAB = {
   address: 'Room 217, Chungmu Hall, Pukyong National University, 45 Yongso-ro, Nam-gu, Busan 48513, Republic of Korea',
   addressKo: '부산광역시 남구 용소로 45 국립부경대학교 대연캠퍼스 충무관 217호 (48513)',
   subway: "Busan Metro Line 2, Kyungsung Univ.·Pukyong Nat'l Univ. Station, Exit 3",
-  naverMap: 'https://map.naver.com/p/search/' + encodeURIComponent('부산광역시 남구 용소로 45'),
+  naverMap: 'https://map.naver.com/p/entry/place/16852147?c=16.35,0,0,0,dh',
   scholar: 'https://scholar.google.com/citations?user=tO4_US4AAAAJ&hl=ko',
   map: 'https://www.google.com/maps/search/?api=1&query=35.134997,129.1024',
   mascot: 'https://www.instagram.com/jjoggolog/',
