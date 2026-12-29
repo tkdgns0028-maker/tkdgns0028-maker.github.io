@@ -1,0 +1,144 @@
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.subset.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.subset.woff2) format('woff2')}
+/* 강조색 두 가지만 씁니다. navy는 기존 홈페이지의 남색, blue는 로고의 파란색입니다. */
+:root{--navy:#22336b;--blue:#4a90c8;--ink:#22252b;--soft:#5b616c;--red:#e02400;--line:#dcdfe4;--pad:max(20px,calc((100vw - 1160px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:500 16px/1.65 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,h3{line-height:1.25;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px);color:var(--navy);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(25px,2.6vw,32px);color:var(--navy)}
+h3{font-size:20px}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--navy)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+main:focus{outline:0}
+[lang=ko]{word-break:keep-all}
+img{display:block;max-width:100%}
+.skip{position:absolute;left:-999px}.skip:focus{left:20px;top:8px;background:#fff;z-index:9;padding:8px}
+.soft{color:var(--soft)}.key{color:var(--navy);font-weight:700}
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:24px}
+.logo{flex:none;text-decoration:none;font-weight:700;font-size:24px}.logo img{height:52px;width:auto}
+nav{display:flex;gap:6px;margin-right:-12px}
+nav a{padding:10px 12px;text-decoration:none}
+nav a[aria-current]{color:var(--navy);box-shadow:inset 0 -3px var(--blue)}
+#menu{display:none}
+.drop{position:relative}
+.drop>button{border:0;background:none;padding:10px 12px}
+.drop>button::after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.drop>button.on{color:var(--navy);box-shadow:inset 0 -3px var(--blue)}
+.drop>div{display:none;position:absolute;left:0;top:100%;background:#fff;border:1px solid var(--line);min-width:170px;padding:6px 0}
+.drop.open>div{display:block}
+@media(hover:hover) and (min-width:1001px){.drop:hover>div{display:block}}
+.drop>div a{display:block;padding:10px 16px;white-space:nowrap}.drop>div a[aria-current]{box-shadow:none}
+.drop>div a:hover{background:#f3f5f8}
+
+.hero{padding:clamp(32px,6vh,68px) var(--pad) 28px}
+.hero p{font-size:18px;margin-top:12px;max-width:40em}
+.system{padding:0 var(--pad) 20px}
+.system canvas{display:block;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad))}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:20px}
+.areas a{text-decoration:none;border-top:3px solid var(--line);padding:16px 0 12px;transition:border-color .4s}
+.areas a.on,.areas a:hover{border-color:var(--blue)}
+.areas h2{font-size:22px;margin-bottom:6px}.areas p{color:var(--ink)}
+
+.page{padding:clamp(36px,5vw,64px) var(--pad) 0}
+.page p{font-size:17px;margin-top:12px}
+.band{padding:clamp(36px,5vw,64px) var(--pad)}
+.band>h2{margin-bottom:28px}
+.lead{font-size:18px;margin:-16px 0 30px}
+.more{font-weight:700;color:var(--navy);display:inline-block;padding:8px 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:20px;flex-wrap:wrap}
+
+/* 연구 주제: 왼쪽 애니메이션, 오른쪽 설명 */
+.jump{padding:20px var(--pad) 0;display:flex;flex-wrap:wrap;gap:4px 28px}.jump a{color:var(--navy);padding:8px 0}
+.topic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding:32px 0;border-top:1px solid var(--line)}
+.topic canvas{display:block;width:100%}
+.topic h3{font-size:24px;margin-bottom:12px}
+.topic li{margin-top:8px}.topic ul li{padding-left:18px;position:relative}
+.topic ul li::before{content:'';position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.anim ol{list-style:none;margin:12px 0 0;padding:0;display:flex;gap:12px}
+.anim ol li{flex:1;margin:0;font-size:14px;line-height:1.4;color:var(--soft);border-top:3px solid var(--line);padding-top:8px;transition:color .3s,border-color .3s}
+.anim ol li.on{color:var(--navy);border-color:var(--blue)}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;padding:12px 0;color:var(--navy)}
+
+/* 제목은 왼쪽, 목록은 오른쪽, 위에는 가운데가 굵은 구분선 */
+.row{position:relative;display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:8px 24px;padding:26px 0 30px;border-top:1px solid var(--line)}
+.row::before{content:'';position:absolute;top:-2px;left:33.3%;width:33.3%;height:3px;background:var(--line)}
+.row li{position:relative;padding-left:18px;margin-top:3px;display:flex;flex-wrap:wrap}
+.row li::before{content:'';position:absolute;left:2px;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.row li>span{flex:1 1 20em}
+.when{flex:0 0 10.5em}
+
+.face{position:relative;overflow:hidden;border-radius:50%;width:200px;aspect-ratio:1;flex:none;background:#eef0f3;display:grid;place-items:center;font-weight:700;font-size:36px;color:var(--soft)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 12%)}
+.face::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.prof{display:flex;gap:28px 48px;align-items:center;margin-bottom:44px}
+.prof .face{width:240px}.prof h3{font-size:28px}.prof p+p{margin-top:10px}.prof .key{font-size:18px}
+.person{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px 48px;padding:12px 0 52px;align-items:start}
+.who{text-align:center}.who .face{margin:0 auto 16px}.who h3{font-size:22px}
+.person .row{grid-template-columns:180px minmax(0,1fr)}
+.alumni li{display:grid;grid-template-columns:120px 1.2fr 1fr 1.3fr;gap:28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.alumni .face{width:120px;font-size:26px}
+
+.pubs li{padding:18px 0;border-top:1px solid var(--line)}
+.pubs li>a{font-size:17px;line-height:1.5;text-decoration:none;display:inline-block}
+.pubs li>a:hover{text-decoration:underline}
+.pubs p{font-size:15px;color:var(--soft);margin-top:3px}
+.pubs i{font-style:normal;color:var(--ink)}.pubs u{color:var(--ink);text-underline-offset:3px}
+.pubs strong{color:var(--red);margin-left:8px;display:inline-block}
+.sub{margin:44px 0 14px}
+figure{margin-top:20px}figure button{border:0;background:none;padding:0;display:block;width:100%}figure img{width:100%}
+.year{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;margin-bottom:40px}
+.year h2{position:sticky;top:104px;align-self:start;font-size:34px;padding-top:12px}
+.notes{font-size:14px;color:var(--navy);list-style:disc;padding-left:20px;margin-bottom:28px}
+.notes li::marker{font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:32px}
+.tools input[type=search]{flex:1 1 280px;max-width:460px;min-height:48px;border:1px solid #9aa1ad;border-radius:4px;padding:0 14px;background:#fff}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px}
+.tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}
+
+.gantt li{padding:22px 0}
+.track{position:relative;height:22px;margin-top:12px;background:#f0f1f4}
+.track b{position:absolute;top:0;bottom:0;background:var(--navy)}.track b.done{background:#b4b9c3}
+.track s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--blue)}
+.axis{position:relative;height:26px;font-size:14px;color:var(--soft)}.axis span{position:absolute}
+
+.news li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;grid-auto-flow:dense}
+.photos .big{grid-column:span 2}
+.photos button{display:block;width:100%;border:0;padding:0;background:none;text-align:left}
+.shot{height:230px;background:#eef0f3;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover}
+.photos span{display:block;font-size:15px;line-height:1.5;margin-top:8px}
+dialog{border:0;padding:16px;max-width:min(1000px,94vw);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog img{max-height:76vh;margin:auto}dialog p{margin:10px 0}
+#photo-close{min-height:44px;padding:0 20px;border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:4px}
+footer{border-top:1px solid var(--line);margin-top:24px;color:var(--soft);font-size:15px;padding:32px var(--pad) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px}
+footer b{color:var(--navy)}footer div{max-width:32em}
+
+@media(max-width:1000px){
+  #menu{display:block;min-height:44px;padding:0 18px;border:1px solid var(--navy);color:var(--navy);border-radius:4px;background:none;font-weight:700}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px;flex-direction:column;gap:0;margin:0}
+  nav.open{display:flex}
+  .drop>button{display:none}.drop>div,.drop.open>div{display:block;position:static;border:0;padding:0}.drop>div a{padding:12px 0}
+  nav a{font-size:19px;padding:12px 0}nav a[aria-current]{box-shadow:none;text-decoration:underline}
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .person{grid-template-columns:180px minmax(0,1fr);gap:24px 32px}.who .face{width:160px}.person .row{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  header{min-height:72px}.logo img{height:44px}
+  .areas,.topic,.row,.person,.year{grid-template-columns:minmax(0,1fr)}
+  .areas{gap:4px}.topic{gap:18px}
+  .prof{flex-direction:column;text-align:center}.prof .face{width:200px}
+  .person .face{width:180px}
+  .year{gap:4px}.year h2{position:static}
+  .when{flex-basis:100%}
+  .alumni li{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.alumni li>*{grid-column:2}.alumni li>.face{grid-column:1;grid-row:1/4;align-self:start;width:84px;font-size:20px}
+  .news li{grid-template-columns:minmax(0,1fr)}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{height:180px}
+}
