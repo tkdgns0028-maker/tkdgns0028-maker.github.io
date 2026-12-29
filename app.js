@@ -89,13 +89,16 @@
     $('#list').innerHTML = l.length ? [...new Set(l.map(p => p.year))].map(y => `<section class="year"><h2>${y}</h2><ul class="pubs">${l.filter(p => p.year === y).map(pub).join('')}</ul></section>`).join('') : `<p>${tr('No papers match. Try a shorter search.')}</p>`;
   }
   // 방문 통계(구글 애널리틱스). # 뒤의 화면 이름을 주소처럼 바꿔 화면별로 집계합니다.
-  if (LAB.ga) {
-    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date()); gtag('config', LAB.ga, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
-    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + LAB.ga; document.head.append(s);
-  }
+  // 첫 화면은 config가 자동으로 보내는 신호로, 그다음 화면은 page_view로 한 번씩만 셉니다.
   let seen = '';
-  const visit = v => { if (!LAB.ga || v === seen) return; seen = v; gtag('event', 'page_view', { page_title: v, page_location: location.origin + '/' + (isKo ? 'ko/' : 'en/') + v + location.search }); };
+  const visit = v => {
+    if (!LAB.ga || v === seen) return;
+    const first = !seen, at = { page_title: v, page_location: location.origin + '/' + (isKo ? 'ko/' : 'en/') + v + location.search }; seen = v;
+    if (!first) return gtag('event', 'page_view', at);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', LAB.ga, { ...at, allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + LAB.ga; document.head.append(s);
+  };
   function render(focus) {
     const raw = location.hash.slice(1), topicArea = RESEARCH.find(r => r.topics.some(x => x.scene === raw)), h = topicArea ? topicArea.id : raw === 'people' ? 'professor' : raw, sub = RESEARCH.some(r => r.id === h), view = sub ? 'research' : V[h] ? h : 'home';
     if (h === 'main') return;
