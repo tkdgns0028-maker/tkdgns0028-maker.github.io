@@ -130,11 +130,7 @@ figure{margin-top:20px}figure button{border:0;background:none;padding:0;display:
 .tools label{display:flex;gap:8px;align-items:center;min-height:44px}
 .tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}
 
-.gantt li{padding:22px 0}
-.track{position:relative;height:22px;margin-top:12px;background:#f0f1f4}
-.track b{position:absolute;top:0;bottom:0;background:var(--navy)}.track b.done{background:#b4b9c3}
-.track s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--blue)}
-.axis{position:relative;height:26px;font-size:14px;color:var(--soft)}.axis span{position:absolute}
+.projects li{padding:22px 0;border-top:1px solid var(--line)}.projects p{margin-top:4px}
 
 /* 소식 칸은 모두 같은 높이입니다. */
 .news{display:grid;grid-auto-rows:1fr}
