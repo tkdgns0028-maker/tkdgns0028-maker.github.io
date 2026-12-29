@@ -84,7 +84,7 @@ const KO = {
 
   // 구성원
   'Education': '학력', 'Experiences': '경력', 'Research interests': '관심 연구', 'Researchers': '연구원', 'Student members': '학생', 'Current position': '현재 소속', 'Research field': '연구 분야', 'Tel': '전화', 'Email': '이메일',
-  'Sanghun Park, Ph.D.': '박상훈', 'Daeun Yun, Ph.D.': '윤다은 박사', 'Soomin Kwon': '권수민', 'Huisang Park': '박희상', 'Boogyu Hwang': '황부규', 'Eunseo Lee': '이은서', 'Sunghoo Heo': '허성후', 'Jiho Jeong, Ph.D.': '정지호 박사', 'Joohui Jin, M.S.': '진주희 석사', 'Youngjo Jo, B.S.': '조영조 학사',
+  'Sanghun Park, Ph.D.': '박상훈', 'Daeun Yun, Ph.D.': '윤다은 박사', 'Soomin Kwon': '권수민', 'Huisang Park': '박희상', 'Boogyu Hwang': '황부규', 'Eunseo Lee': '이은서', 'Sunghoo Heo': '허성후', 'Soohyun Ahn': '안수현', 'Jiho Jeong, Ph.D.': '정지호 박사', 'Joohui Jin, M.S.': '진주희 석사', 'Youngjo Jo, B.S.': '조영조 학사',
   'Assistant Professor': '조교수', 'Postdoctoral Fellow': '박사후연구원', 'Postdoctoral fellow': '박사후연구원', 'M.S. course': '석사과정', 'B.S. course': '학사과정',
   'Division of Earth Environmental System Science (Major in Environmental Engineering)': '지구환경시스템과학부 (환경공학전공)', 'Pukyong National University, Busan 48513, Republic of Korea': '국립부경대학교 (부산광역시 48513)',
   'Dept. Environmental Science and Engineering, *UNIST*, Ph.D.': '*UNIST* 환경과학공학과, 박사', 'Dept. Environmental Science and Engineering, *UNIST*, B.S.': '*UNIST* 환경과학공학과, 학사',
