@@ -1,0 +1,158 @@
+// 홈페이지 내용은 이 파일과 publications.js만 고치면 됩니다.
+// 사진은 img 폴더에 넣고 파일 이름을 적습니다. 파일이 없으면 이름 머리글자가 나옵니다.
+const LAB = {
+  tel: '+82-51-629-6527',
+  email: 'park@pknu.ac.kr',
+  address: 'Room 4217, Chungmu Hall, Pukyong National University, 45 Yongso-ro, Nam-gu, Busan 48513, Republic of Korea',
+  scholar: 'https://scholar.google.com/citations?user=tO4_US4AAAAJ&hl=ko',
+  map: 'https://www.google.com/maps/search/?api=1&query=35.134997,129.1024',
+  mascot: 'https://www.instagram.com/jjoggolog/',
+};
+
+const RESEARCH = [
+  { id: 'water', name: 'Water treatment', img: 'research-water.jpg', ratio: '1920/2212',
+    line: 'Making seawater and source water clean with less energy.',
+    topics: [
+      { name: 'Desalination', scene: 'desalination', items: [
+        'Seawater desalination based on membrane filtration (RO, NF, etc.)',
+        'Developing a low-energy desalination system (SWB-NF hybrid process)'] },
+      { name: 'Photothermal desalination', scene: 'photothermal', items: [
+        'Computational fluid dynamics (CFD) of solar evaporation: coupled heat transfer, water supply and vapor flow',
+        'Comparing evaporator designs and operating conditions by simulation'] },
+      { name: 'AI-assisted evaporator design', scene: 'cfdai', items: [
+        'AI surrogate models trained on CFD results to predict evaporator performance quickly',
+        'Using the trained models to search for better designs'] },
+      { name: 'Electrochemical water treatment', scene: 'electrochemical', items: [
+        'Developing a system for seawater desalination and water purification using SWB/(M)CDI',
+        'Developing an ion-selective water treatment process for resource recovery'] },
+      { name: 'Fouling characterization', scene: 'fouling', items: [
+        'Characterizing the effect of NOMs on water treatment systems',
+        'Investigating membrane fouling driven by natural organic matter (NOM) and algae'] }],
+    papers: ['The impact of nanoplastics', 'Characterization of algal organic matter', 'Influence of organic matter on seawater battery'] },
+  { id: 'ai', name: 'Environmental AI', img: 'research-ai.jpg', ratio: '1920/1220',
+    line: 'Predicting how treatment systems behave, and letting them run themselves.',
+    topics: [
+      { name: 'Prediction by AI', scene: 'prediction', items: [
+        'Time-series prediction of the performance of water treatment systems using deep learning and numerical models',
+        'Predicting water quality parameters (e.g., oxidant exposures and micropollutant abatement in water)'] },
+      { name: 'Optimization by AI', scene: 'optimization', items: [
+        'AI-based system optimization for low-energy operation',
+        'Optimizing operating conditions of water treatment systems for minimum energy consumption'] },
+      { name: 'Automation by AI', scene: 'automation', items: [
+        'Automation of electrochemical water treatment systems by reinforcement learning',
+        'Automation of drinking water treatment systems by deep learning'] }],
+    papers: ['A trend-aware machine learning', 'A Physically Interpretable Transfer', 'Automation of membrane capacitive'] },
+  { id: 'energy', name: 'Energy harvesting', img: '',
+    line: 'Drawing and storing electricity from seawater and salinity.',
+    topics: [
+      { name: 'Seawater energy', scene: 'seawater', items: [
+        'Energy harvesting and storage using seawater batteries (converting sodium ions to metallic form in the battery)',
+        'High-density energy storage using hypersaline water'] },
+      { name: 'Salinity energy', scene: 'salinity', items: [
+        'Transpiration-driven electrokinetic power generator (TEPG), to be announced',
+        'Salinity gradient energy generation, to be announced'] }],
+    papers: ['Continuous desalination and high-density', 'Energy storage capability of seawater', 'Simultaneous energy storage'] },
+  { id: 'carbon', name: 'Carbon capture', img: '',
+    line: 'Capturing the carbon dissolved in rivers and other waters.',
+    topics: [
+      { name: 'Electrochemical carbon capture', scene: 'phswing', items: [
+        'Turning dissolved inorganic carbon (DIC) into CO₂ gas or solid CaCO₃ by an electrochemical pH swing',
+        'Linking water quality to capture capacity and energy use'] },
+      { name: 'Carbon reduction potential mapping', scene: 'carbonmap', items: [
+        'Surveying DIC and water quality along rivers through the seasons',
+        'Mapping where capture gives a net carbon reduction after the electricity it uses'] }],
+    papers: [] },
+];
+
+// *별표*로 감싼 부분은 굵게 나옵니다.
+const PROFESSOR = {
+  name: 'Sanghun Park, Ph.D.', role: 'Assistant Professor', img: 'professor.jpg', focus: '50% 43%', // focus: 원 안에서 사진 위치 (뒤 숫자가 클수록 얼굴이 위로 올라감)
+  dept: ['Division of Earth Environmental System Science (Major in Environmental Engineering)', 'Pukyong National University, Busan 48513, Republic of Korea'],
+  education: [
+    ['2016 – 2021', 'Dept. Environmental Science and Engineering, *UNIST*, Ph.D.'],
+    ['2012 – 2016', 'Dept. Environmental Science and Engineering, *UNIST*, B.S.']],
+  experiences: [
+    ['2023 – present', 'Assistant Professor', 'Department of Environmental Engineering, *Pukyong National University*'],
+    ['2022 – 2023', 'Postdoctoral Fellow', 'Korea Institute of Science and Technology (KIST)'],
+    ['2021 – 2022', 'Postdoctoral Fellow', 'Ulsan National Institute of Science and Technology (UNIST)']],
+  interests: [
+    ['Water treatment', 'Drinking water production / Membrane filtration / Electrochemical water treatment'],
+    ['Electrochemical desalination', 'Developing a system for seawater desalination and water purification using SWB/CDI'],
+    ['Deep learning', 'Developing an intelligent model for a water treatment system / Optimizing water treatment process'],
+    ['Water quality monitoring and experiment', 'Micropollutant abatement / Harmful algae monitoring and quantification'],
+    ['Natural organic matter characterization', 'Characterizing the physicochemical properties of NOMs in natural water'],
+    ['Membrane fouling characterization', 'Identifying the membrane fouling using in-situ and ex-situ monitoring systems']],
+};
+
+const PKNU_ENV = 'Major in Environmental Engineering, *Pukyong National University (PKNU)*';
+const RESEARCHERS = [
+  { name: 'Daeun Yun, Ph.D.', role: 'Postdoctoral fellow', joined: '2026.05', img: 'member-yun.jpg',
+    education: [
+      ['2018.03 – 2024.09', 'Dept. Environmental Science and Engineering, *UNIST*, Ph.D. (Advisor: Prof. Kyung Hwa Cho)'],
+      ['2012.03 – 2018.02', 'Dept. Environmental Science and Engineering, *UNIST*, B.S.']],
+    experiences: [
+      ['2026.05 – present', 'Postdoctoral fellow', PKNU_ENV],
+      ['2025.03 – 2026.05', 'Postdoctoral fellow', 'Major in Environmental Engineering, *Yeungnam University (YU)*']],
+    interests: [['Environmental AI', 'Developing an environmental model for time-series prediction using deep learning']] },
+];
+const STUDENTS = [
+  { name: 'Soomin Kwon', role: 'M.S. course', joined: '2023.08', img: 'member-kwon.jpg',
+    education: [['2025.03 – present', PKNU_ENV], ['2020.03 – 2025.02', 'B.S. ' + PKNU_ENV]],
+    interests: [['Environmental AI', 'Time series prediction for water treatment system using deep learning (based on LSTM, XGBoost, Transformer, etc.)']] },
+  { name: 'Huisang Park', role: 'M.S. course', joined: '2023.12', img: 'member-park.jpg',
+    education: [['2025.09 – present', PKNU_ENV], ['2020.03 – 2025.08', 'B.S. ' + PKNU_ENV]],
+    interests: [['Water treatment', 'Water treatment using a membrane and traditional water treatment process'], ['Membrane fouling', 'Characterization of natural organic matter in drinking water resources']] },
+  { name: 'Boogyu Hwang', role: 'M.S. course', joined: '2024.01', img: 'member-hwang.jpg',
+    education: [['2025.09 – present', PKNU_ENV], ['2020.03 – 2025.08', 'B.S. ' + PKNU_ENV]],
+    interests: [['Water treatment', 'Electrochemical water treatment based on (M)CDI'], ['Nano & microplastics', 'Evaluating the effect of NPs & MPs on the water treatment system']] },
+  { name: 'Eunseo Lee', role: 'M.S. course', joined: '2025.01', img: 'member-lee.jpg',
+    education: [['2026.09 – present', PKNU_ENV], ['2023.03 – 2026.08', 'B.S. ' + PKNU_ENV]],
+    interests: [['Carbon dioxide capture', 'Environmental carbon dioxide capture from natural water resources']] },
+  { name: 'Sunghoo Heo', role: 'B.S. course', joined: '2025.07', img: 'member-heo.jpg',
+    education: [['2024.03 – present', PKNU_ENV]],
+    interests: [['Desalination', 'Investigation of the impacts of jellyfish intrusion on desalination processes']] },
+  { name: 'Soohyun Ahn', role: 'B.S. course', joined: '2026.07', img: 'member-ahn.jpg',
+    education: [['2023.03 – present', 'Major in Oceanography, *Pukyong National University (PKNU)*']],
+    interests: [['Desalination', 'Investigation of the impacts of contaminant release from coastal sediments on desalination processes']] },
+];
+const ALUMNI = [
+  { name: 'Jiho Jeong, Ph.D.', period: 'Postdoc, 2025.03 – 2025.08', now: 'Postdoctoral fellow, KICT', field: 'Groundwater level prediction using AI', img: '' },
+  { name: 'Joohui Jin, M.S.', period: 'M.S., 2024.09 – 2026.08', now: 'Senior researcher, KOMERI', field: 'Membrane fouling in RO', img: 'alumni-jin.jpg' },
+  { name: 'Youngjo Jo, B.S.', period: 'B.S., 2025.01 – 2026.10', now: 'M.S.–Ph.D. course, UNIST', field: 'Electrochemical system with AI', img: 'alumni-jo.jpg' },
+];
+// 논문 저자에서 밑줄로 표시할 연구실 구성원
+const LAB_AUTHORS = [PROFESSOR, ...RESEARCHERS, ...STUDENTS, ...ALUMNI].map(p => p.name.split(',')[0]);
+
+const PROJECTS = [
+  { title: '멀티스케일 소재·구조 인지 AI 기반 광열 담수화 시스템 원천기술 개발', funder: '한국연구재단(AI기반미래기후기술개발원천연구사업)', from: '2026-04-01', to: '2030-12-31', role: '위탁연구책임' },
+  { title: '국립부경대학교 G-램프(LAMP) 사업단', funder: '한국연구재단(G-LAMP사업)', from: '2023-10-01', to: '2028-08-31', role: '공동연구' },
+  { title: '경남형 물관리 및 물산업 발전 기술 조사 연구', funder: '경남녹색환경지원센터', from: '2024-03-01', to: '2024-11-30', role: '연구책임' },
+];
+
+const NEWS = [
+  { date: '2025.11.15 – 11.22', text: 'We attended the DESAL 2025 conference.' },
+  { date: '2024.10.06 – 10.14', text: 'We attended the PRiME 2024 conference.' },
+];
+// 순서대로 나옵니다. big: true면 크게 나옵니다.
+const GALLERY = [
+  { img: 'g03.jpg', text: "ISPT 2026", big: true },
+  { img: 'g02.jpg', text: 'WEELAB in Barcelona' },
+  { img: 'g01.jpg', text: 'WEELAB in Barcelona 2' },
+  { img: 'g04.jpg', text: "Eunseo's undergraduate graduation, 2026" },
+  { img: 'g07.jpg', text: "PNU & PKNU seminar, 2026" },
+  { img: 'g12.jpg', text: "Boogyu Hwang, oral presentation, 2026" },
+  { img: 'g13.jpg', text: "Huisang Park, oral presentation, 2026" },
+  { img: 'g14.jpg', text: "Soomin Kwon, oral presentation, 2026" },
+  { img: 'g16.jpg', text: "DESAL 2026", big: true },
+  { img: 'g15.jpg', text: 'WEELAB in Florida' },
+  { img: 'g17.jpg', text: "PRiME 2024", big: true },
+  { img: 'g18.jpg', text: "In Hawaii (PRiME 2024)" },
+  { img: 'g08.jpg', text: "Lab dinner at Haidilao, 2026" },
+  { img: 'g09.jpg', text: "Professor's birthday party, 2026" },
+  { img: 'g10.jpg', text: "Teachers' Day, 2026" },
+  { img: 'g11.jpg', text: "Pink Campus, 2026" },
+];
+const MASCOT = [
+  { img: 'g22.jpg', text: "JJoggo's daily life 2" }, { img: 'g19.jpg', text: "JJoggo's daily life 5" }, { img: 'g20.jpg', text: "JJoggo's daily life 4" },
+  { img: 'g21.jpg', text: "JJoggo's daily life 3" }, { img: 'g23.jpg', text: "JJoggo's daily life 1" }, { img: 'g06.jpg', text: "JJoggo's daily life 6" }, { img: 'g05.jpg', text: "JJoggo getting some love" },
+];

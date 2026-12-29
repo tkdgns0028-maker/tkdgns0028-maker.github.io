@@ -1,0 +1,97 @@
+{
+  const $ = s => document.querySelector(s);
+  let stops = [], q = '', since = false;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const bold = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  const PEOPLE = [['professor', 'Professor'], ['lab-members', 'Lab members'], ['alumni', 'Alumni']];
+  const NAV = ['Research', 'People', 'Publications', 'Projects', 'Gallery', 'News', 'Contact'];
+
+  const pic = (f, alt) => f ? `<img src="img/${esc(f)}" alt="${esc(alt)}" loading="lazy">` : '';
+  const face = p => `<div class="face"${p.focus ? ` style="--focus:${esc(p.focus)}"` : ''}><span aria-hidden="true">${esc(p.name.split(',')[0].split(' ').map(w => w[0]).join(''))}</span>${pic(p.img, p.name)}</div>`;
+  const shot = g => `<li${g.big ? ' class="big"' : ''}><button data-photo="${esc(g.img)}" data-text="${esc(g.text)}"><div class="shot">${pic(g.img, '')}</div><span>${esc(g.text)}</span></button></li>`;
+  const authors = a => a.split(', ').map(n => LAB_AUTHORS.includes(n.replace(/'$/, '')) ? `<u>${esc(n)}</u>` : esc(n)).join(', ');
+  const pub = p => `<li><a href="${esc(p.url)}">${esc(p.title)}</a><p>${authors(p.authors)}</p><p><i>${esc(p.journal)}</i> ${esc(p.vol)} (${p.year})${p.note ? ` <strong>${esc(p.note)}</strong>` : ''}</p></li>`;
+  const news = l => `<ul class="news">${l.map(n => `<li><b>${n.date}</b><span>${esc(n.text)}</span></li>`).join('')}</ul>`;
+  const head = (h, p = '') => `<div class="page"><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
+
+  // 구성원 소개: 왼쪽 제목, 오른쪽 목록, 사이에 구분선
+  const row = (title, items) => items ? `<section class="row"><h3>${title}</h3><ul>${items.join('')}</ul></section>` : '';
+  const bio = p => row('Education', p.education?.map(([y, x]) => `<li><b class="when">${esc(y)}</b><span>${bold(x)}</span></li>`)) +
+    row('Experiences', p.experiences?.map(([y, r, x]) => `<li><b class="when">${esc(y)}</b><span><b class="key">${esc(r)}</b>, ${bold(x)}</span></li>`)) +
+    row('Research interests', p.interests?.map(([k, x]) => `<li><span><b>${esc(k)}</b> – ${esc(x)}</span></li>`));
+  const person = m => `<article class="person"><div class="who">${face(m)}<h3>${esc(m.name)}</h3><p class="key">${esc(m.role)}</p><p class="soft">Joined in ${m.joined}</p></div><div>${bio(m)}</div></article>`;
+
+  const V = {
+    home: () => `
+      <section class="hero"><h1>Clean water for nature</h1><p>We link water treatment, energy, carbon capture and AI into one system for a clean water environment. With us, since 2023 at PKNU.</p></section>
+      <section class="system" aria-label="How our research fits together"><canvas id="system" role="img" aria-label="Seawater passes a seawater battery, nanofiltration and capacitive deionization to become clean water, while an AI model controls the process and the battery supplies electricity."></canvas>
+        <div class="areas">${RESEARCH.map(r => `<a href="#${r.id}"><h2>${esc(r.name)}</h2><p>${esc(r.line)}</p></a>`).join('')}</div></section>
+      <section class="band"><div class="top"><h2>Recent papers</h2><a class="more" href="#publications">See all publications</a></div><ul class="pubs">${PUBLICATIONS.slice(0, 4).map(pub).join('')}</ul></section>
+      <section class="band"><div class="top"><h2>News</h2><a class="more" href="#news">See all news</a></div>${news(NEWS.slice(0, 3))}</section>
+      <section class="band"><div class="top"><h2>Life at the lab</h2><a class="more" href="#gallery">See all photos</a></div><ul class="photos">${GALLERY.filter(g => g.big).slice(0, 2).map(shot).join('')}</ul></section>`,
+    research: () => head('Research') + `<div class="jump">${RESEARCH.map(r => `<a href="#${r.id}">${esc(r.name)}</a>`).join('')}</div>` +
+      RESEARCH.map(r => `<section class="band" id="${r.id}"><h2>${esc(r.name)}</h2><p class="lead">${esc(r.line)}</p>${r.topics.map(x => `<article class="topic"><div class="anim"><canvas data-scene="${x.scene}" role="img" aria-label="Animation: ${esc(x.name)}"></canvas>${SCENES[x.scene].steps ? `<ol>${SCENES[x.scene].steps.map(i => `<li>${esc(i)}</li>`).join('')}</ol>` : ''}</div><div><h3>${esc(x.name)}</h3><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></article>`).join('')}
+        ${r.img ? `<details><summary>See the detailed figures</summary><figure style="aspect-ratio:${r.ratio}"><button data-photo="${r.img}" data-text="${esc(r.name)}" aria-label="Enlarge figure">${pic(r.img, r.name)}</button></figure></details>` : ''}
+        ${r.papers.length ? `<h3 class="sub">Related papers</h3><ul class="pubs">${r.papers.map(k => PUBLICATIONS.find(p => p.title.startsWith(k))).filter(Boolean).map(pub).join('')}</ul>` : ''}</section>`).join(''),
+    professor: () => head('Professor') + `
+      <section class="band"><div class="prof">${face(PROFESSOR)}<div><h3>${esc(PROFESSOR.name)}</h3><p class="key">${esc(PROFESSOR.role)}</p><p>${PROFESSOR.dept.map(esc).join('<br>')}</p><p>Tel: ${LAB.tel}<br>Email: <a href="mailto:${LAB.email}">${LAB.email}</a><br><a href="${LAB.scholar}">Google Scholar</a></p></div></div>${bio(PROFESSOR)}</section>`,
+    'lab-members': () => head('Lab members') + `
+      <section class="band"><h2>Researchers</h2>${RESEARCHERS.map(person).join('')}</section>
+      <section class="band"><h2>Student members</h2>${STUDENTS.map(person).join('')}</section>`,
+    alumni: () => head('Alumni') + `
+      <section class="band"><ul class="alumni">${ALUMNI.map(a => `<li>${face(a)}<div><h3>${esc(a.name)}</h3><p class="soft">${esc(a.period)}</p></div><p><b>Current position</b><br>${esc(a.now)}</p><p><b>Research field</b><br>${esc(a.field)}</p></li>`).join('')}</ul></section>`,
+    publications: () => head('Publications') + `
+      <section class="band"><ul class="notes"><li>Journal articles (SCIE)</li><li>Underlined authors are WEE Lab members</li><li>Last updated: ${PUBLICATIONS_UPDATED}</li></ul><div class="tools"><input type="search" id="q" aria-label="Search publications" placeholder="Search title, author or journal"><label><input type="checkbox" id="since">Only since joining PKNU</label><span class="soft" id="count" aria-live="polite"></span></div><div id="list"></div></section>`,
+    projects: () => {
+      const a = Date.UTC(2023, 0, 1), b = Date.UTC(2031, 0, 1), x = d => (Date.parse(d) - a) / (b - a) * 100, now = (Date.now() - a) / (b - a) * 100;
+      return head('Projects') + `<section class="band" lang="ko"><div class="axis">${[2023, 2025, 2027, 2029].map(y => `<span style="left:${x(y + '-01-01')}%">${y}</span>`).join('')}</div><ul class="gantt">${PROJECTS.map(p => { const done = Date.parse(p.to) < Date.now(); return `<li><h3>${esc(p.title)}</h3><p>${esc(p.funder)}, <b class="key">${esc(p.role)}</b></p><p class="soft">${p.from.replaceAll('-', '.')} – ${p.to.replaceAll('-', '.')}${done ? ', 종료' : ''}</p><div class="track"><b${done ? ' class="done"' : ''} style="left:${x(p.from)}%;width:${x(p.to) - x(p.from)}%"></b>${now < 100 ? `<s style="left:${now}%"></s>` : ''}</div></li>`; }).join('')}</ul><p class="soft">하늘색 선은 오늘 날짜입니다.</p></section>`;
+    },
+    gallery: () => head('Gallery') + `<section class="band"><ul class="photos">${GALLERY.map(shot).join('')}</ul></section>
+      <section class="band"><div class="top"><h2>JJoggo, the mascot of WEE Lab</h2><a class="more" href="${LAB.mascot}">JJoggolog on Instagram</a></div><ul class="photos">${MASCOT.map(shot).join('')}</ul></section>`,
+    news: () => head('News') + `<section class="band">${news(NEWS)}</section>`,
+    contact: () => head('Contact') + `<section class="band">${row('Address', [`<li>${esc(LAB.address)}<br><a href="${LAB.map}">Open in Google Maps</a></li>`])}${row('Tel', [`<li>${LAB.tel}</li>`])}${row('Email', [`<li><a href="mailto:${LAB.email}">${LAB.email}</a></li>`])}</section>`,
+  };
+
+  function list() {
+    const k = q.trim().toLowerCase();
+    const l = PUBLICATIONS.filter(p => (!since || !p.before) && (!k || `${p.title} ${p.authors} ${p.journal} ${p.year}`.toLowerCase().includes(k)));
+    $('#count').textContent = l.length === 1 ? '1 paper' : `${l.length} papers`;
+    $('#list').innerHTML = l.length ? [...new Set(l.map(p => p.year))].map(y => `<section class="year"><h2>${y}</h2><ul class="pubs">${l.filter(p => p.year === y).map(pub).join('')}</ul></section>`).join('') : '<p>No papers match. Try a shorter search.</p>';
+  }
+  function render(focus) {
+    const raw = location.hash.slice(1), h = raw === 'people' ? 'professor' : raw, sub = RESEARCH.some(r => r.id === h), view = sub ? 'research' : V[h] ? h : 'home';
+    if (h === 'main') return;
+    stops.forEach(f => f()); stops = [];
+    $('#nav').innerHTML = NAV.map(n => n === 'People' ? `<div class="drop"><button aria-expanded="false"${PEOPLE.some(p => p[0] === view) ? ' class="on"' : ''}>People</button><div>${PEOPLE.map(([id, t]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></div>` : `<a href="#${n.toLowerCase()}"${n.toLowerCase() === view ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+    $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false);
+    $('#main').innerHTML = V[view]();
+    document.querySelectorAll('main img').forEach(i => i.addEventListener('error', () => (i.closest('figure') || i).remove()));
+    document.querySelectorAll('[data-scene]').forEach(c => stops.push(startScene(c, c.dataset.scene, c.nextElementSibling)));
+    if (view === 'home') {
+      // 각 분야를 5초씩 차례로 강조하고, 마우스를 올리거나 선택하면 그 분야를 보여 줍니다.
+      const l = [...document.querySelectorAll('.areas a')], t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let pick = -1, was;
+      l.forEach((e, i) => { for (const n of ['pointerenter', 'focus']) e.addEventListener(n, () => { pick = i; }); for (const n of ['pointerleave', 'blur']) e.addEventListener(n, () => { pick = -1; }); });
+      stops.push(startHome($('#system'), () => { const s = (performance.now() - t0) / 1000, i = pick >= 0 ? pick : still || s < 4 ? -1 : Math.floor((s - 4) / 5) % l.length; if (i !== was) { was = i; l.forEach((e, j) => e.classList.toggle('on', i === j)); } return i; }));
+    }
+    if (view === 'publications') {
+      $('#q').value = q; $('#since').checked = since; list();
+      $('#q').addEventListener('input', e => { q = e.target.value; list(); });
+      $('#since').addEventListener('change', e => { since = e.target.checked; list(); });
+    }
+    if (focus) { sub ? $('#' + h).scrollIntoView() : scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
+  }
+  $('#foot').innerHTML = `<div><b>WEE Lab</b><br>Water Environment &amp; Energy research group<br>Pukyong National University</div><div>${esc(LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>`;
+  const logo = new Image(); logo.alt = 'WEE Lab, Water Environment & Energy research group'; logo.onerror = () => logo.replaceWith('WEE Lab'); logo.src = 'img/logo.png'; $('#logo').append(logo);
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('.drop')?.classList.remove('open'); $('.drop button')?.setAttribute('aria-expanded', false); } });
+  addEventListener('hashchange', () => render(true));
+  document.addEventListener('click', e => {
+    if (e.target.closest('#menu')) $('#menu').setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
+    const d = $('.drop'), hit = e.target.closest('.drop>button');
+    if (d) d.firstElementChild.setAttribute('aria-expanded', d.classList.toggle('open', !!hit && !d.classList.contains('open')));
+    const b = e.target.closest('[data-photo]');
+    if (b && b.querySelector('img')) { $('#photo img').src = 'img/' + b.dataset.photo; $('#photo p').textContent = b.dataset.text; $('#photo').showModal(); }
+    if (e.target.id === 'photo-close' || e.target.id === 'photo') $('#photo').close();
+  });
+  render(!!location.hash);
+}
