@@ -131,11 +131,15 @@ const PROJECTS = [
 
 // 소식. 새 소식은 날짜가 최근인 것부터 위에 적습니다.
 // type: '학회' | '논문' | '연구실' | 'MT'   place(장소), people(참여 학생), first(제1저자), note(둘째 줄)는 없으면 빼도 됩니다.
+// 첫 화면에는 논문을 뺀 최근 소식 3개가 나옵니다(논문은 Recent papers에 따로 있음).
 // 학회는 시작일만, 논문은 학술지에 실린 호의 연월을 적습니다.
 const NEWS = [
   { type: '논문', date: '2026.12', title: 'Desalination 논문 게재', first: '권수민', note: 'A trend-aware machine learning framework for robust prediction of MCDI performance under data instability' },
+  { type: '논문', date: '2026.11', title: 'Desalination 논문 게재', first: '황부규', note: 'The impact of nanoplastics (NPs) on the performance of membrane capacitive deionization (MCDI) systems' },
+  { type: '논문', date: '2026.11', title: 'Desalination 논문 게재', first: '진주희', note: 'Characterization of algal organic matter released by shear during ultrafiltration and its effects on reverse osmosis membrane' },
+  { type: '논문', date: '2026.10', title: 'Water Research 논문 게재', first: 'Jiho Jeong', note: 'A Physically Interpretable Transfer Learning Framework for Improved Generalization of Data-driven Groundwater Level Prediction' },
   { type: '학회', date: '2026.09.06', title: 'ISPT 2026 참가', place: 'Sitges, Spain', people: ['권수민', '박희상', '황부규', '이은서', '조영조', '허성후'] },
-  { type: '연구실', date: '2026.05', title: 'Daeun Yun 박사후연구원 합류' },
+  { type: '연구실', date: '2026.05', title: '윤다은 박사 박사후연구원 합류' },
   { type: '학회', date: '2025.11.16', title: 'DESAL 2025 참가', place: 'Florida, USA', people: ['박희상', '권수민', '황부규', '조영조', '이은서'] },
   { type: '학회', date: '2024.10.06', title: 'PRiME 2024 참가', place: 'Honolulu, Hawaii, USA', people: ['진주희', '권수민', '박희상', '황부규'] },
 ];
