@@ -173,6 +173,14 @@ const NEWS = [
 ];
 // 순서대로 나옵니다. big: true면 크게 나옵니다.
 const GALLERY = [
+  { img: 'g24.jpg', text: "Dinner after Boogyu and Soomin's thesis presentations, 2026" },
+  { img: 'g25.jpg', text: "Vibe Coding & AI Workshop, 2026" },
+  { img: 'g26.jpg', text: "Jeju water environment conference and AI workshop, 2026" },
+  { img: 'g27.jpg', text: "Jeju water environment conference and AI workshop 2, 2026" },
+  { img: 'g28.jpg', text: "Invited seminar by Dr. Hanwoong Kim, Georgia Tech, 2026" },
+  { img: 'g29.jpg', text: "Lab visit by Dr. Hanwoong Kim, Georgia Tech, 2026" },
+  { img: 'g30.jpg', text: "The 2nd Random Bibimbap Day" },
+  { img: 'g31.jpg', text: "The 1st Random Bingsu Day" },
   { img: 'g03.jpg', text: "ISPT 2026", big: true },
   { img: 'g02.jpg', text: 'WEELAB in Barcelona' },
   { img: 'g01.jpg', text: 'WEELAB in Barcelona 2' },
