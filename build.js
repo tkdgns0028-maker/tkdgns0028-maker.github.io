@@ -10,6 +10,8 @@ function load(lang) {
   return vm.runInContext('({ V, url, menu, foot, langLink, tr, LAB, RESEARCH, PROFESSOR })', c);
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// 파일 내용이 바뀌면 주소도 바뀌게 해서, 방문자의 브라우저가 저장해 둔 예전 파일을 쓰지 않게 합니다.
+const ver = f => `/${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 8)}`;
 const abs = u => SITE + u.split('#')[0];
 
 // 검색 결과에 나오는 제목과 설명. [영어 제목, 영어 설명, 한국어 제목, 한국어 설명]
@@ -91,7 +93,7 @@ for (const lang of ['en', 'ko']) {
 <link rel="icon" type="image/png" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon-touch.png">
 <link rel="preload" href="/fonts/Pretendard-Medium.subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">${graph ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="${ver('style.css')}">${graph ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body data-view="${view}"${area ? ` data-area="${area}"` : ''}>
 <a class="skip" href="#main">${tr('Skip to content')}</a>
@@ -104,7 +106,7 @@ for (const lang of ['en', 'ko']) {
 <main id="main" tabindex="-1">${d.V[view](area)}</main>
 <footer id="foot">${d.foot()}</footer>
 <dialog id="photo"></dialog>
-${['data', 'ko', 'publications', 'scenes', 'views', 'app', 'photo'].map(f => `<script src="/${f}.js"></script>`).join('\n')}
+${['data', 'ko', 'publications', 'scenes', 'views', 'app', 'photo'].map(f => `<script src="${ver(f + '.js')}"></script>`).join('\n')}
 </body>
 </html>
 `;
