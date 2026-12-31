@@ -119,10 +119,10 @@
       document.querySelectorAll('.jump a').forEach(t => { if (t.dataset.area === on) t.setAttribute('aria-current', 'true'); });
     }
     if (view === 'home') {
-      // 각 분야를 5초씩 차례로 강조하고, 마우스를 올리거나 선택하면 그 분야를 보여 줍니다.
+      // 각 분야를 7초씩 차례로 강조하고, 마우스를 올리거나 선택하면 그 분야를 보여 줍니다.
       const l = [...document.querySelectorAll('.areas a')], t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let pick = -1, was;
       l.forEach((e, i) => { for (const n of ['pointerenter', 'focus']) e.addEventListener(n, () => { pick = i; }); for (const n of ['pointerleave', 'blur']) e.addEventListener(n, () => { pick = -1; }); });
-      stops.push(startHome($('#system'), () => { const s = (performance.now() - t0) / 1000, i = pick >= 0 ? pick : still || s < 4 ? -1 : Math.floor((s - 4) / 5) % l.length; if (i !== was) { was = i; l.forEach((e, j) => e.classList.toggle('on', i === j)); } return i; }));
+      stops.push(startHome($('#system'), () => { const s = (performance.now() - t0) / 1000, i = pick >= 0 ? pick : still || s < 5.7 ? -1 : Math.floor((s - 5.7) / 7.1) % l.length; if (i !== was) { was = i; l.forEach((e, j) => e.classList.toggle('on', i === j)); } return i; }));
     }
     if (view !== 'news') newsType = '';
     document.querySelectorAll('.filter button').forEach(b => b.addEventListener('click', () => {
