@@ -181,7 +181,7 @@ const { SCENES, startScene, startHome } = (() => {
   // 첫 화면: 물, AI, 에너지, 탄소포집이 하나로 이어진 담수화 시스템. mode()가 강조할 부분을 정합니다.
   function startHome(canvas, mode) {
     const A = [1, 1, 1, 1];
-    return run(canvas, w => { const m = w < 740, d = m ? 400 : 1200; return [w * d / Math.min(w - 40, 1160), m ? 690 : 470]; }, 12, (k, c, p, t, dw) => {
+    return run(canvas, w => { const m = w < 740, d = m ? 400 : 1200; return [w * d / Math.min(w - 40, 1160), m ? 690 : 470]; }, 17, (k, c, p, t, dw) => {
       const m = dw < 900, off = (dw - (m ? 400 : 1200)) / 2; c.translate(off, 0);
       const L = m ? { bat: [96, 490], co2: [304, 490], nf: [304, 330], cdi: [96, 330], tank: [96, 170], ai: [200, 44] } : { bat: [330, 250], co2: [515, 250], nf: [700, 250], cdi: [885, 250], tank: [1080, 250], ai: [700, 62] };
       const u = mode(); A.forEach((v, i) => { A[i] = mix(v, u < 0 || u === i ? 1 : .22, .07); });
