@@ -24,8 +24,8 @@
     '교류': '<path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3"/>',
     'MT': '<path d="M1.5 13.5 6.5 4l3.2 6M8.2 7.2 10 5l4.5 8.5z"/>',
   };
-  const tag = t => `<b class="tag" data-type="${esc(t)}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[t] || ''}</svg>${esc(t)}</b>`;
-  const news = l => `<ul class="news" lang="ko">${l.map(n => `<li><span class="date">${esc(n.date)}</span>${tag(n.type)}<div><h3>${esc(n.title)}${n.place ? ` <span class="at">at ${esc(n.place)}</span>` : ''}${n.first ? ` <span class="at">제1저자 ${esc(n.first)}</span>` : ''}</h3>${n.note ? `<p>${esc(n.note)}</p>` : ''}${n.people?.length ? `<p class="soft"><b>참여 학생</b> ${n.people.map(esc).join(', ')}</p>` : ''}</div></li>`).join('')}</ul>`;
+  const tag = (t, grad) => `<b class="tag${grad ? ' grad' : ''}" data-type="${esc(t)}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[t] || ''}</svg>${esc(t)}</b>`;
+  const news = l => `<ul class="news" lang="ko">${l.map(n => `<li><span class="date">${esc(n.date)}</span>${tag(n.type, n.grad)}<div><h3>${esc(n.title)}${n.place ? ` <span class="at">at ${esc(n.place)}</span>` : ''}${n.first ? ` <span class="at">제1저자 ${esc(n.first)}</span>` : ''}</h3>${n.note ? `<p>${esc(n.note)}</p>` : ''}${n.people?.length ? `<p class="soft"><b>참여 학생</b> ${n.people.map(esc).join(', ')}</p>` : ''}</div></li>`).join('')}</ul>`;
   const head = (h, p = '') => `<div class="page"><h1>${tr(h)}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
 
   // 구성원 소개: 왼쪽 제목, 오른쪽 목록, 사이에 구분선
