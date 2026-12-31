@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = 'https://park.pknu.ac.kr';
 // 검색엔진의 사이트 소유 확인 코드. 첫 화면에 들어가며, 지우면 등록이 풀립니다.
-const VERIFY = { 'google-site-verification': '0qSJuSxp6c620_6Hj0gZjArJAyLYTRTySB-qc6ztW14' };
+const VERIFY = { 'google-site-verification': '0qSJuSxp6c620_6Hj0gZjArJAyLYTRTySB-qc6ztW14', 'naver-site-verification': 'fc27824d12449ca4e180543755f45c2636dcc728' };
 
 // 언어마다 내용 파일을 새로 읽어 화면을 만듭니다.
 function load(lang) {
