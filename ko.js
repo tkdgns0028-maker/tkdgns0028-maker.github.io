@@ -118,6 +118,14 @@ const KO = {
   'Registered patents, Republic of Korea': '대한민국 등록특허', 'Prof. Sanghun Park is an inventor on each patent': '모든 특허에 박상훈 교수가 발명자로 참여했습니다',
 
   // 갤러리
+  "Dinner after Boogyu and Soomin's thesis presentations, 2026": '황부규·권수민 졸업 논문 발표 기념 회식, 2026',
+  "Vibe Coding & AI Workshop, 2026": '바이브 코딩 & AI 워크숍, 2026',
+  "Jeju water environment conference and AI workshop, 2026": '제주 물환경 학회 & 바이브 코딩 AI 워크숍, 2026',
+  "Jeju water environment conference and AI workshop 2, 2026": '제주 물환경 학회 & 바이브 코딩 AI 워크숍 2, 2026',
+  "Invited seminar by Dr. Hanwoong Kim, Georgia Tech, 2026": 'Georgia Tech 김한웅 박사 초청 세미나, 2026',
+  "Lab visit by Dr. Hanwoong Kim, Georgia Tech, 2026": 'Georgia Tech 김한웅 박사 연구실 방문, 2026',
+  "The 2nd Random Bibimbap Day": '제2회 랜덤 비빔밥 데이',
+  "The 1st Random Bingsu Day": '제1회 랜덤 빙수 데이',
   'WEELAB in Barcelona': '바르셀로나에서', 'WEELAB in Barcelona 2': '바르셀로나에서 2', "Eunseo's undergraduate graduation, 2026": '이은서 학부 졸업, 2026', 'PNU & PKNU seminar, 2026': '부산대·부경대 세미나, 2026',
   'Boogyu Hwang, oral presentation, 2026': '황부규 구두 발표, 2026', 'Huisang Park, oral presentation, 2026': '박희상 구두 발표, 2026', 'Soomin Kwon, oral presentation, 2026': '권수민 구두 발표, 2026',
   'WEELAB in Florida': '플로리다에서', 'In Hawaii (PRiME 2024)': '하와이에서 (PRiME 2024)', 'Lab dinner at Haidilao, 2026': '하이디라오 회식, 2026', "Professor's birthday party, 2026": '교수님 생신 파티, 2026', "Teachers' Day, 2026": '스승의 날, 2026', 
