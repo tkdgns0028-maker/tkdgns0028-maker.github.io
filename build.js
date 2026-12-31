@@ -18,8 +18,8 @@ const abs = u => SITE + u.split('#')[0];
 
 // 검색 결과에 나오는 제목과 설명. [영어 제목, 영어 설명, 한국어 제목, 한국어 설명]
 const TEXT = {
-  home: ['WEE Lab | Water Environment & Energy research group, PKNU', 'WEE Lab (Water Environment & Energy research group), led by Prof. Sanghun Park at Pukyong National University, Busan, Korea. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.',
-    'WEE Lab | 국립부경대학교 물환경·에너지 연구실', '국립부경대학교(부경대) 환경공학과 박상훈 교수의 물환경·에너지 연구실(WEE Lab)입니다. 해수담수화와 수처리, 환경 AI, 에너지 추출, 탄소포집을 연구합니다.'],
+  home: ['WEE Lab | Prof. Sanghun Park, Pukyong National University', 'WEE Lab (Water Environment & Energy research group), led by Prof. Sanghun Park at Pukyong National University, Busan, Korea. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.',
+    '부경대 박상훈 교수 연구실 | WEE Lab 물환경·에너지 연구실', '국립부경대학교(부경대) 환경공학과 박상훈 교수의 물환경·에너지 연구실(WEE Lab)입니다. 해수담수화와 수처리, 환경 AI, 에너지 추출, 탄소포집을 연구합니다.'],
   professor: ['Prof. Sanghun Park', 'Sanghun Park, Ph.D., Assistant Professor of Environmental Engineering at Pukyong National University. Education, experience and research interests.',
     '박상훈 교수', '국립부경대학교(부경대) 환경공학과 박상훈 교수의 학력, 경력, 관심 연구와 연락처입니다.'],
   'lab-members': ['Lab members', 'Researchers and students of WEE Lab at Pukyong National University and what they work on.',
@@ -44,13 +44,13 @@ const TEXT = {
 function schema(d, ko, view) {
   const lab = SITE + '/#lab', prof = SITE + '/#professor';
   const univ = { '@type': 'CollegeOrUniversity', name: ko ? '국립부경대학교' : 'Pukyong National University', alternateName: ['PKNU', '부경대', '부경대학교'], url: 'https://www.pknu.ac.kr' };
-  const org = { '@type': 'ResearchOrganization', '@id': lab, name: 'WEE Lab', alternateName: ['Water Environment & Energy research group', '물환경·에너지 연구실', '부경대 WEE Lab'], url: SITE + '/', logo: SITE + '/img/logo.png', image: SITE + '/img/share.png',
+  const org = { '@type': 'ResearchOrganization', '@id': lab, name: 'WEE Lab', alternateName: ['Water Environment & Energy research group', '물환경·에너지 연구실', '부경대 WEE Lab', '부경대 박상훈 교수 연구실'], url: SITE + '/', logo: SITE + '/img/logo.png', image: SITE + '/img/share.png',
     description: TEXT.home[ko ? 3 : 1], email: d.LAB.email, telephone: d.LAB.tel, parentOrganization: univ,
     address: { '@type': 'PostalAddress', streetAddress: ko ? '용소로 45 충무관 217호' : 'Room 217, Chungmu Hall, 45 Yongso-ro, Nam-gu', addressLocality: ko ? '부산광역시 남구' : 'Busan', postalCode: '48513', addressCountry: 'KR' },
     knowsAbout: d.RESEARCH.flatMap(r => [r.name, ...r.topics.map(t => t.name)]) };
   const person = { '@type': 'Person', '@id': prof, name: ko ? '박상훈' : 'Sanghun Park', alternateName: ko ? 'Sanghun Park' : '박상훈', honorificSuffix: 'Ph.D.', jobTitle: d.PROFESSOR.role, url: abs(d.url('professor')), image: SITE + '/img/' + d.PROFESSOR.img, email: d.LAB.email,
     worksFor: univ, affiliation: { '@id': lab }, alumniOf: { '@type': 'CollegeOrUniversity', name: ko ? '울산과학기술원(UNIST)' : 'Ulsan National Institute of Science and Technology (UNIST)' }, knowsAbout: d.PROFESSOR.interests.map(i => i[0]), sameAs: [d.LAB.scholar] };
-  if (view === 'home') return [{ '@type': 'WebSite', '@id': SITE + '/#site', name: 'WEE Lab', alternateName: ['부경대 WEE Lab', '물환경·에너지 연구실'], url: SITE + '/', inLanguage: ['en', 'ko'], publisher: { '@id': lab } }, { ...org, employee: { '@id': prof } }, person];
+  if (view === 'home') return [{ '@type': 'WebSite', '@id': SITE + '/#site', name: 'WEE Lab', alternateName: ['부경대 WEE Lab', '부경대 박상훈 교수 연구실', '물환경·에너지 연구실'], url: SITE + '/', inLanguage: ['en', 'ko'], publisher: { '@id': lab } }, { ...org, employee: { '@id': prof } }, person];
   if (view === 'professor') return [{ '@type': 'ProfilePage', url: abs(d.url('professor')), inLanguage: ko ? 'ko' : 'en', mainEntity: { '@id': prof } }, person, org];
 }
 
