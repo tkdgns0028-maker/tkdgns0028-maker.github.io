@@ -129,7 +129,7 @@ const KO = {
   'WEELAB in Barcelona': '바르셀로나에서', 'WEELAB in Barcelona 2': '바르셀로나에서 2', "Eunseo's undergraduate graduation, 2026": '이은서 학부 졸업, 2026', 'PNU & PKNU seminar, 2026': '부산대·부경대 세미나, 2026',
   'Boogyu Hwang, oral presentation, 2026': '황부규 구두 발표, 2026', 'Huisang Park, oral presentation, 2026': '박희상 구두 발표, 2026', 'Soomin Kwon, oral presentation, 2026': '권수민 구두 발표, 2026',
   'WEELAB in Florida': '플로리다에서', 'In Hawaii (PRiME 2024)': '하와이에서 (PRiME 2024)', 'Lab dinner at Haidilao, 2026': '하이디라오 회식, 2026', "Professor's birthday party, 2026": '교수님 생신 파티, 2026', "Teachers' Day, 2026": '스승의 날, 2026', 
-  'JJoggo, the mascot of WEE Lab': 'WEE Lab 마스코트 JJoggo', 'JJoggolog on Instagram': '인스타그램 JJoggolog', "JJoggo's daily life 1": 'JJoggo의 일상 1', "JJoggo's daily life 2": 'JJoggo의 일상 2', "JJoggo's daily life 3": 'JJoggo의 일상 3', "JJoggo's daily life 4": 'JJoggo의 일상 4', "JJoggo's daily life 5": 'JJoggo의 일상 5', "JJoggo's daily life 6": 'JJoggo의 일상 6', 'JJoggo getting some love': '사랑받는 JJoggo',
+  'JJoggo, the mascot of WEE Lab': 'WEE Lab 마스코트 쪼꼬', 'JJoggolog on Instagram': '인스타그램 JJoggolog', "JJoggo's daily life 1": '쪼꼬의 일상 1', "JJoggo's daily life 2": '쪼꼬의 일상 2', "JJoggo's daily life 3": '쪼꼬의 일상 3', "JJoggo's daily life 4": '쪼꼬의 일상 4', "JJoggo's daily life 5": '쪼꼬의 일상 5', "JJoggo's daily life 6": '쪼꼬의 일상 6', 'JJoggo getting some love': '사랑받는 쪼꼬',
 
   // 문의
   'Questions about our research, joining the lab or working together are always welcome.': '연구에 대한 질문, 연구실 합류, 공동연구 문의를 언제든 환영합니다.',
