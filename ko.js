@@ -108,7 +108,7 @@ const KO = {
   'Electrochemical water treatment based on (M)CDI': '(막)축전식 탈염 기반 전기화학적 수처리', 'Nano & microplastics': '나노·미세플라스틱', 'Evaluating the effect of NPs & MPs on the water treatment system': '나노·미세플라스틱이 수처리 시스템에 미치는 영향 평가',
   'Carbon dioxide capture': '이산화탄소 포집', 'Environmental carbon dioxide capture from natural water resources': '자연 수자원에서의 이산화탄소 포집',
   'Investigation of the impacts of jellyfish intrusion on desalination processes': '해파리 유입이 담수화 공정에 미치는 영향 연구', 'Investigation of the impacts of contaminant release from coastal sediments on desalination processes': '연안 퇴적물의 오염물질 용출이 담수화 공정에 미치는 영향 연구',
-  'Postdoc, 2025.03 – 2025.08': '박사후연구원, 2025.03 – 2025.08', 'M.S., 2024.09 – 2026.08': '석사, 2024.09 – 2026.08', 'B.S., 2025.01 – 2026.10': '학사, 2025.01 – 2026.10',
+  'Postdoc, 2025.03 – 2025.08': '박사후연구원, 2025.03 – 2025.08', 'M.S., 2023.09 – 2025.08': '석사, 2023.09 – 2025.08', 'B.S., 2025.01 – 2026.10': '학사, 2025.01 – 2026.10',
   'Postdoctoral fellow, KICT': '한국건설기술연구원(KICT) 박사후연구원', 'Senior researcher, KOMERI': '한국조선해양기자재연구원(KOMERI) 선임연구원', 'M.S.–Ph.D. course, POSTECH': '포항공과대학교(POSTECH) 석박사통합과정',
   'Groundwater level prediction using AI': 'AI를 이용한 지하수위 예측', 'Membrane fouling in RO': '역삼투(RO) 막오염', 'Electrochemical system with AI': 'AI를 적용한 전기화학 시스템',
 
