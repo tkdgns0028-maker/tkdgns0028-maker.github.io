@@ -103,8 +103,8 @@ for (const lang of ['en', 'ko']) {
 </header>
 <main id="main" tabindex="-1">${d.V[view](area)}</main>
 <footer id="foot">${d.foot()}</footer>
-<dialog id="photo"><img alt=""><p></p><button id="photo-close">${tr('Close')}</button></dialog>
-${['data', 'ko', 'publications', 'scenes', 'views', 'app'].map(f => `<script src="/${f}.js"></script>`).join('\n')}
+<dialog id="photo"></dialog>
+${['data', 'ko', 'publications', 'scenes', 'views', 'app', 'photo'].map(f => `<script src="/${f}.js"></script>`).join('\n')}
 </body>
 </html>
 `;

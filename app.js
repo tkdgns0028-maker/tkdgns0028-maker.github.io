@@ -1,4 +1,4 @@
-// 화면이 열린 뒤의 움직임: 메뉴, 사진 크게 보기, 논문 검색, 소식 구분, 연구 그림, 방문 통계.
+// 화면이 열린 뒤의 움직임: 메뉴, 논문 검색, 소식 구분, 연구 그림, 방문 통계. 사진 크게 보기는 photo.js에 있습니다.
 // 화면 내용은 views.js가 만들고, build.js가 그 내용을 각 주소의 HTML에 미리 적어 둡니다.
 if (!window.moved) {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -48,8 +48,5 @@ if (!window.moved) {
     if (e.target.closest('#menu')) $('#menu').setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
     const d = $('.drop'), hit = e.target.closest('.drop>button');
     d.firstElementChild.setAttribute('aria-expanded', d.classList.toggle('open', !!hit && !d.classList.contains('open')));
-    const b = e.target.closest('[data-photo]');
-    if (b && b.querySelector('img')) { $('#photo img').src = '/img/' + b.dataset.photo; $('#photo p').textContent = b.dataset.text; $('#photo').showModal(); }
-    if (e.target.id === 'photo-close' || e.target.id === 'photo') $('#photo').close();
   });
 }

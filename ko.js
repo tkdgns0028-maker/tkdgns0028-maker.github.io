@@ -29,7 +29,7 @@ const KO = {
   'Recent papers': '최근 논문', 'See all publications': '논문 모두 보기', 'See all news': '소식 모두 보기', 'Life at the lab': '연구실 생활', 'See all photos': '사진 모두 보기',
 
   // 연구
-'Research areas': '연구 분야', 'See the detailed figures': '자세한 그림 보기', 'Enlarge figure': '그림 크게 보기', 'Related papers': '관련 논문', 'Animation': '애니메이션',
+'Research areas': '연구 분야', 'See the detailed figures': '자세한 그림 보기', 'Enlarge figure': '그림 크게 보기', 'Previous photo': '이전 사진', 'Next photo': '다음 사진', 'Zoom in': '확대', 'Zoom out': '축소', 'Related papers': '관련 논문', 'Animation': '애니메이션',
   'Water treatment': '수처리', 'Making seawater and source water clean with less energy.': '바닷물과 원수를 더 적은 에너지로 깨끗하게 만듭니다.',
   'Desalination': '해수담수화',
   'Seawater desalination based on membrane filtration (RO, NF, etc.)': '막여과(RO, NF 등) 기반 해수담수화',
