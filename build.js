@@ -2,6 +2,8 @@
 // 검색엔진은 이 HTML을 읽습니다. 만들어진 HTML은 직접 고치지 않습니다.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = 'https://park.pknu.ac.kr';
+// 검색엔진의 사이트 소유 확인 코드. 첫 화면에 들어가며, 지우면 등록이 풀립니다.
+const VERIFY = { 'google-site-verification': '0qSJuSxp6c620_6Hj0gZjArJAyLYTRTySB-qc6ztW14' };
 
 // 언어마다 내용 파일을 새로 읽어 화면을 만듭니다.
 function load(lang) {
@@ -75,7 +77,7 @@ for (const lang of ['en', 'ko']) {
 <meta charset="utf-8">${old}
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${view === 'home' ? Object.entries(VERIFY).map(([n, c]) => `\n<meta name="${n}" content="${c}">`).join('') : ''}
 <link rel="canonical" href="${here}">
 <link rel="alternate" hreflang="en" href="${en}">
 <link rel="alternate" hreflang="ko" href="${kr}">
