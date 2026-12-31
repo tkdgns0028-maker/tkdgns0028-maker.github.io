@@ -1,7 +1,7 @@
 {
   // 한국어 화면이면 내용을 번역문으로 바꿉니다. 논문, 과제, 소식, 특허는 원래 언어 그대로 둡니다.
   const put = o => { for (const k in o) typeof o[k] === 'string' ? o[k] = tr(o[k]) : o[k] && put(o[k]); };
-  if (isKo) { put([RESEARCH, PROFESSOR, RESEARCHERS, STUDENTS, ALUMNI, GALLERY, MASCOT, CONTACT]); for (const s in SCENES) put(SCENES[s].steps); LAB.subway = tr(LAB.subway); document.documentElement.lang = 'ko'; document.title = tr(document.title); const d = document.querySelector('meta[name=description]'); d.content = tr(d.content); for (const e of document.querySelectorAll('.skip,#menu,#photo-close')) e.textContent = tr(e.textContent); document.querySelector('.logo').setAttribute('aria-label', tr('WEE Lab home')); }
+  if (isKo) { put([RESEARCH, PROFESSOR, RESEARCHERS, STUDENTS, ALUMNI, GALLERY, MASCOT, CONTACT]); for (const s in SCENES) put(SCENES[s].steps); LAB.subway = tr(LAB.subway); document.documentElement.lang = 'ko'; document.title = tr(document.title); const d = document.querySelector('meta[name=description]'); d.content = tr(d.content); for (const e of document.querySelectorAll('.skip,#menu')) e.textContent = tr(e.textContent); document.querySelector('.logo').setAttribute('aria-label', tr('WEE Lab home')); }
   const $ = s => document.querySelector(s);
   let stops = [], q = '', since = false, newsType = '';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -146,9 +146,6 @@
     if (e.target.closest('#menu')) $('#menu').setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
     const d = $('.drop'), hit = e.target.closest('.drop>button');
     if (d) d.firstElementChild.setAttribute('aria-expanded', d.classList.toggle('open', !!hit && !d.classList.contains('open')));
-    const b = e.target.closest('[data-photo]');
-    if (b && b.querySelector('img')) { $('#photo img').src = 'img/' + b.dataset.photo; $('#photo p').textContent = b.dataset.text; $('#photo').showModal(); }
-    if (e.target.id === 'photo-close' || e.target.id === 'photo') $('#photo').close();
   });
   render(!!location.hash);
 }
