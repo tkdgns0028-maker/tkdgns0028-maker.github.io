@@ -103,7 +103,7 @@ const { V, url, news, paperCount, paperList, menu, foot, langLink } = (() => {
     return `<a href="${id === 'research' ? url(RESEARCH[0].id).split('#')[0] : url(id)}"${id === (view === 'patents' ? 'publications' : view) ? ' aria-current="page"' : ''}>${tr(n)}</a>`;
   }).join('');
   const langLink = id => `<a id="lang" lang="${isKo ? 'en' : 'ko'}" href="${url(id, !isKo).split('#')[0]}">${isKo ? 'English' : '한국어'}</a>`;
-  const foot = () => `<div><b>WEE Lab</b><br>${esc(tr('Water Environment & Energy research group'))}<br>${tr('Pukyong National University')}</div><div>${esc(isKo ? LAB.addressKo : LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>${LAB.ga ? `<p class="ga">${tr('This site uses Google Analytics cookies to count visits.')}</p>` : ''}`;
+  const foot = () => `<div><b>WEE Lab</b><br>${esc(tr('Water Environment & Energy research group'))}<br>${isKo ? '국립부경대학교 환경공학과 박상훈 교수 연구실' : 'Prof. Sanghun Park, Pukyong National University'}</div><div>${esc(isKo ? LAB.addressKo : LAB.address)}<br>${LAB.email}<br>${LAB.tel}</div>${LAB.ga ? `<p class="ga">${tr('This site uses Google Analytics cookies to count visits.')}</p>` : ''}`;
 
   return { V, url, news, paperCount, paperList, menu, foot, langLink };
 })();
