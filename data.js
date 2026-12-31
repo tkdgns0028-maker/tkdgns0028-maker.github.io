@@ -137,7 +137,7 @@ const STUDENTS = [
 ];
 const ALUMNI = [
   { name: 'Jiho Jeong, Ph.D.', period: 'Postdoc, 2025.03 – 2025.08', now: 'Postdoctoral fellow, KICT', field: 'Groundwater level prediction using AI', img: '' },
-  { name: 'Joohui Jin, M.S.', period: 'M.S., 2024.09 – 2026.08', now: 'Senior researcher, KOMERI', field: 'Membrane fouling in RO', img: 'alumni-jin.jpg' },
+  { name: 'Joohui Jin, M.S.', period: 'M.S., 2023.09 – 2025.08', now: 'Senior researcher, KOMERI', field: 'Membrane fouling in RO', img: 'alumni-jin.jpg' },
   { name: 'Youngjo Jo, B.S.', period: 'B.S., 2025.01 – 2026.10', now: 'M.S.–Ph.D. course, POSTECH', field: 'Electrochemical system with AI', img: 'alumni-jo.jpg' },
 ];
 // 논문 저자에서 밑줄로 표시할 연구실 구성원
