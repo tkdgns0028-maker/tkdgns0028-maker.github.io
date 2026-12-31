@@ -1,39 +1,59 @@
 <!DOCTYPE html>
+<!-- build.js가 만든 파일입니다. 직접 고치지 말고 data.js 등을 고친 뒤 node build.js를 실행하세요. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+{ const p = new URLSearchParams(location.search), h = location.hash.slice(1), lang = p.get('lang'), ko = lang ? lang === 'ko' : false;
+  const to = {"professor":"/professor/","lab-members":"/lab-members/","alumni":"/alumni/","publications":"/publications/","patents":"/patents/","projects":"/projects/","gallery":"/gallery/","news":"/news/","contact":"/contact/","people":"/professor/","research":"/research/water/","water":"/research/water/#areas","desalination":"/research/water/#desalination","photothermal":"/research/water/#photothermal","electrochemical":"/research/water/#electrochemical","fouling":"/research/water/#fouling","ai":"/research/ai/#areas","cfdai":"/research/ai/#cfdai","prediction":"/research/ai/#prediction","optimization":"/research/ai/#optimization","automation":"/research/ai/#automation","energy":"/research/energy/#areas","seawater":"/research/energy/#seawater","salinity":"/research/energy/#salinity","carbon":"/research/carbon/#areas","phswing":"/research/carbon/#phswing","carbonmap":"/research/carbon/#carbonmap"};
+  if (lang || Object.hasOwn(to, h)) { p.delete('lang'); const [a, b] = (Object.hasOwn(to, h) ? to[h] : '/').split('#'); window.moved = true; try { sessionStorage.setItem('from', document.referrer); } catch {} location.replace((ko ? '/ko' : '') + a + (p.size ? '?' + p : '') + (b ? '#' + b : '')); } }
+</script>
 <title>WEE Lab | Water Environment &amp; Energy research group, PKNU</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="WEE Lab (Water Environment &amp; Energy research group) at Pukyong National University. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.">
+<meta name="description" content="WEE Lab (Water Environment &amp; Energy research group), led by Prof. Sanghun Park at Pukyong National University, Busan, Korea. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.">
+<link rel="canonical" href="https://park.pknu.ac.kr/">
+<link rel="alternate" hreflang="en" href="https://park.pknu.ac.kr/">
+<link rel="alternate" hreflang="ko" href="https://park.pknu.ac.kr/ko/">
+<link rel="alternate" hreflang="x-default" href="https://park.pknu.ac.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WEE Lab">
-<meta property="og:title" content="WEE Lab | Pukyong National University">
-<meta property="og:description" content="Water treatment, environmental AI, energy harvesting and carbon capture. 국립부경대학교 물환경·에너지 연구실">
-<meta property="og:url" content="https://tkdgns0028-maker.github.io/">
-<meta property="og:image" content="https://tkdgns0028-maker.github.io/img/share.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="WEE Lab | Water Environment &amp; Energy research group, PKNU">
+<meta property="og:description" content="WEE Lab (Water Environment &amp; Energy research group), led by Prof. Sanghun Park at Pukyong National University, Busan, Korea. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.">
+<meta property="og:url" content="https://park.pknu.ac.kr/">
+<meta property="og:image" content="https://park.pknu.ac.kr/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon-touch.png">
-<link rel="preload" href="fonts/Pretendard-Medium.subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon-touch.png">
+<link rel="preload" href="/fonts/Pretendard-Medium.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://park.pknu.ac.kr/#site","name":"WEE Lab","alternateName":["부경대 WEE Lab","물환경·에너지 연구실"],"url":"https://park.pknu.ac.kr/","inLanguage":["en","ko"],"publisher":{"@id":"https://park.pknu.ac.kr/#lab"}},{"@type":"ResearchOrganization","@id":"https://park.pknu.ac.kr/#lab","name":"WEE Lab","alternateName":["Water Environment & Energy research group","물환경·에너지 연구실","부경대 WEE Lab"],"url":"https://park.pknu.ac.kr/","logo":"https://park.pknu.ac.kr/img/logo.png","image":"https://park.pknu.ac.kr/img/share.png","description":"WEE Lab (Water Environment & Energy research group), led by Prof. Sanghun Park at Pukyong National University, Busan, Korea. Desalination and water treatment, environmental AI, energy harvesting and carbon capture.","email":"park@pknu.ac.kr","telephone":"+82-51-629-6527","parentOrganization":{"@type":"CollegeOrUniversity","name":"Pukyong National University","alternateName":["PKNU","부경대","부경대학교"],"url":"https://www.pknu.ac.kr"},"address":{"@type":"PostalAddress","streetAddress":"Room 217, Chungmu Hall, 45 Yongso-ro, Nam-gu","addressLocality":"Busan","postalCode":"48513","addressCountry":"KR"},"knowsAbout":["Water treatment","Desalination","Photothermal desalination","Electrochemical water treatment","Fouling characterization","Environmental AI","AI-assisted evaporator design","Prediction by AI","Optimization by AI","Automation by AI","Energy harvesting","Seawater energy","Salinity energy","Carbon capture","Electrochemical carbon capture","Carbon reduction potential mapping"],"employee":{"@id":"https://park.pknu.ac.kr/#professor"}},{"@type":"Person","@id":"https://park.pknu.ac.kr/#professor","name":"Sanghun Park","alternateName":"박상훈","honorificSuffix":"Ph.D.","jobTitle":"Assistant Professor","url":"https://park.pknu.ac.kr/professor/","image":"https://park.pknu.ac.kr/img/professor.jpg","email":"park@pknu.ac.kr","worksFor":{"@type":"CollegeOrUniversity","name":"Pukyong National University","alternateName":["PKNU","부경대","부경대학교"],"url":"https://www.pknu.ac.kr"},"affiliation":{"@id":"https://park.pknu.ac.kr/#lab"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ulsan National Institute of Science and Technology (UNIST)"},"knowsAbout":["Carbon capture","Photothermal desalination","Water treatment","Electrochemical desalination","Deep learning","Water quality monitoring and experiment","Natural organic matter characterization","Membrane fouling characterization"],"sameAs":["https://scholar.google.com/citations?user=tO4_US4AAAAJ&hl=ko"]}]}</script>
 </head>
-<body>
+<body data-view="home">
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <a class="logo" href="#home" aria-label="WEE Lab home"><span id="logo"></span></a>
-  <a id="lang"></a>
+  <a class="logo" href="/" aria-label="WEE Lab home"><img src="/img/logo.png" alt="WEE Lab, Water Environment &amp; Energy research group"></a>
+  <a id="lang" lang="ko" href="/ko/">한국어</a>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav"></nav>
+  <nav id="nav"><a href="/research/water/">Research</a><div class="drop"><button aria-expanded="false">People</button><div><a href="/professor/">Professor</a><a href="/lab-members/">Lab members</a><a href="/alumni/">Alumni</a></div></div><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/gallery/">Gallery</a><a href="/news/">News</a><a href="/contact/">Contact</a></nav>
 </header>
-<main id="main" tabindex="-1"></main>
-<footer id="foot"></footer>
+<main id="main" tabindex="-1">
+      <section class="hero"><h1>Clean water for nature</h1><p>We link water treatment, energy, carbon capture and AI into one system for a clean water environment. With us, since 2023 at PKNU.</p></section>
+      <section class="system" aria-label="How our research fits together"><canvas id="system" role="img" aria-label="Seawater passes a seawater battery, nanofiltration and capacitive deionization to become clean water, while an AI model controls the process and the battery supplies electricity."></canvas>
+        <div class="areas"><a href="/research/water/#areas"><h2>Water treatment</h2><p>Making seawater and source water clean with less energy.</p></a><a href="/research/ai/#areas"><h2>Environmental AI</h2><p>Predicting how treatment systems behave, and letting them run themselves.</p></a><a href="/research/energy/#areas"><h2>Energy harvesting</h2><p>Drawing and storing electricity from seawater and salinity.</p></a><a href="/research/carbon/#areas"><h2>Carbon capture</h2><p>Capturing the carbon dissolved in rivers and other waters.</p></a></div></section>
+      <section class="focus"><h2>Current focus</h2><ul><li><a href="/research/water/#photothermal" data-area="water"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>Water treatment</b><h3>Photothermal desalination</h3><p>Solar evaporation of seawater, resolved by CFD simulation</p></a></li><li><a href="/research/ai/#cfdai" data-area="ai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.8 8.2l3.2 2.4M6.8 15.8l3.2-2.4M14 10.6l3.2-2.4M14 13.4l3.2 2.4"/></svg>Environmental AI</b><h3>AI-assisted evaporator design</h3><p>CFD results turned into fast AI predictions for better designs</p></a></li><li><a href="/research/carbon/#phswing" data-area="carbon"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.8 9.6 4.5 4.5 0 0 0 7 18.5z"/><path d="M12 9.5v5.5M9.8 13l2.2 2.2 2.2-2.2"/></svg>Carbon capture</b><h3>Electrochemical carbon capture</h3><p>Dissolved carbon turned into CO₂ gas or solid CaCO₃</p></a></li><li><a href="/research/carbon/#carbonmap" data-area="carbon"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.8 9.6 4.5 4.5 0 0 0 7 18.5z"/><path d="M12 9.5v5.5M9.8 13l2.2 2.2 2.2-2.2"/></svg>Carbon capture</b><h3>Carbon reduction potential mapping</h3><p>How organic matter relates to capture potential, shown on a map</p></a></li></ul></section>
+      <section class="band"><div class="top"><h2>Recent papers</h2><a class="more" href="/publications/">See all publications</a></div><ul class="pubs"><li><a href="https://www.sciencedirect.com/science/article/pii/S0011916426007174">A trend-aware machine learning framework for robust prediction of MCDI performance under data instability</a><p><u>Soomin Kwon</u>, <u>Jiho Jeong</u>, <u>Sanghun Park&#39;</u></p><p><i>Desalination</i> 639, 120561 (2026) <strong class="if">IF 9.9, JCR Top 3% (4/132)</strong></p></li><li><a href="https://www.sciencedirect.com/science/article/pii/S0011916426006442">The impact of nanoplastics (NPs) on the performance of membrane capacitive deionization (MCDI) systems</a><p><u>Boogyu Hwang</u>, <u>Soomin Kwon</u>, <u>Sanghun Park&#39;</u></p><p><i>Desalination</i> 637, 120488 (2026) <strong class="if">IF 9.9, JCR Top 3% (4/132)</strong></p></li><li><a href="https://www.sciencedirect.com/science/article/pii/S0011916426006296">Characterization of algal organic matter released by shear during ultrafiltration and its effects on reverse osmosis membrane</a><p><u>Joohui Jin</u>, <u>Huisang Park</u>, Yunju Park, <u>Sanghun Park&#39;</u></p><p><i>Desalination</i> 637, 120473 (2026) <strong class="if">IF 9.9, JCR Top 3% (4/132)</strong></p></li><li><a href="https://www.sciencedirect.com/science/article/pii/S0043135426010006">A Physically Interpretable Transfer Learning Framework for Improved Generalization of Data-driven Groundwater Level Prediction</a><p><u>Jiho Jeong</u>, Hyeongmok Lee, Subi Lee, Sinda Mbarki, Jimyung Kim, Sunghwan Moon, Eunkyo Seo, <u>Sanghun Park&#39;</u>, Jina Jeong&#39;</p><p><i>Water Research</i> 304, 126321 (2026) <strong class="if">IF 12.8, JCR Top 1% (2/132)</strong></p></li></ul></section>
+      <section class="band"><div class="top"><h2>News</h2><a class="more" href="/news/">See all news</a></div><ul class="news" lang="ko"><li><span class="date">2026.09.28</span><b class="tag" data-type="교류"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3"/></svg>교류</b><div><h3>Georgia Tech 김한웅 박사, 연구실 방문</h3><p>연구 교류: 전기화학적 탄소 포집</p></div></li><li><span class="date">2026.09.06</span><b class="tag" data-type="학회"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8" rx="1"/><path d="M8 10.5v3M5 13.5h6"/></svg>학회</b><div><h3>ISPT 2026 참가 <span class="at">at Sitges, Spain</span></h3><p class="soft"><b>참여 학생</b> 권수민, 박희상, 황부규, 이은서, 조영조, 허성후</p></div></li><li><span class="date">2026.07</span><b class="tag" data-type="연구실"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.5h4M6.8 1.5v4.6L3 13a1 1 0 0 0 .9 1.5h8.2A1 1 0 0 0 13 13L9.2 6.1V1.5M4.8 10.5h6.4"/></svg>연구실</b><div><h3>학부 인턴 안수현 합류</h3></div></li></ul></section>
+      <section class="band"><div class="top"><h2>Life at the lab</h2><a class="more" href="/gallery/">See all photos</a></div><ul class="photos"><li class="big"><button data-photo="g03.jpg" data-text="ISPT 2026"><div class="shot"><img src="/img/g03.jpg" alt="" loading="lazy"></div><span>ISPT 2026</span></button></li><li class="big"><button data-photo="g16.jpg" data-text="DESAL 2025"><div class="shot"><img src="/img/g16.jpg" alt="" loading="lazy"></div><span>DESAL 2025</span></button></li></ul></section></main>
+<footer id="foot"><div><b>WEE Lab</b><br>Water Environment &amp; Energy research group<br>Pukyong National University</div><div>Room 217, Chungmu Hall, Pukyong National University, 45 Yongso-ro, Nam-gu, Busan 48513, Republic of Korea<br>park@pknu.ac.kr<br>+82-51-629-6527</div><p class="ga">This site uses Google Analytics cookies to count visits.</p></footer>
 <dialog id="photo"><img alt=""><p></p><button id="photo-close">Close</button></dialog>
-<script src="data.js"></script>
-<script src="ko.js"></script>
-<script src="publications.js"></script>
-<script src="scenes.js"></script>
-<script src="app.js"></script>
+<script src="/data.js"></script>
+<script src="/ko.js"></script>
+<script src="/publications.js"></script>
+<script src="/scenes.js"></script>
+<script src="/views.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>

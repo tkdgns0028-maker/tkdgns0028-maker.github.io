@@ -1,4 +1,4 @@
-// 한국어 화면(?lang=ko)의 번역. 왼쪽은 data.js, scenes.js, app.js에 있는 영어 문장 그대로, 오른쪽은 한국어입니다.
+// 한국어 화면(/ko/)의 번역. 왼쪽은 data.js, scenes.js, app.js에 있는 영어 문장 그대로, 오른쪽은 한국어입니다.
 // 영어 문장을 고치면 왼쪽도 똑같이 고쳐야 합니다. 여기에 없는 문장은 영어로 나옵니다.
 // 대표 문구와 번역이 어색한 용어(Clean water for nature, Current focus 등)는 일부러 영어로 둡니다.
 const KO = {
@@ -131,5 +131,5 @@ const KO = {
   'The problem or idea you have in mind': '생각하고 있는 문제나 아이디어', 'Your organization': '소속 기관', 'Your expected schedule': '예상 일정', 'Email about collaboration': '공동연구 문의 메일 쓰기', '[WEE Lab] Research collaboration': '[WEE Lab] 공동연구 문의',
   'Please include': '메일에 함께 적어 주세요', 'Address': '주소', 'Getting here': '오시는 길', "Busan Metro Line 2, Kyungsung Univ.·Pukyong Nat'l Univ. Station, Exit 3": '부산 도시철도 2호선 경성대·부경대역 3번 출구', 'Open in Google Maps': '구글 지도에서 열기', 'Open in Naver Map': '네이버 지도에서 열기',
 };
-const isKo = new URLSearchParams(location.search).get('lang') === 'ko';
+const isKo = document.documentElement.lang === 'ko'; // /ko/ 아래의 HTML은 lang이 ko입니다.
 const tr = s => (isKo && Object.hasOwn(KO, s) ? KO[s] : s);
